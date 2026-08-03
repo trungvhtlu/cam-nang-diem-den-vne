@@ -1,0 +1,8 @@
+{
+  "name": "Remix VnExpress Du Lịch - Cải tiến Giao diện \u0026 Navigation Điểm đến",
+  "description": "Giao diện bài báo VnExpress Du Lịch được cải tiến hệ thống menu Điểm đến nhiều cấp (Tỉnh/Thành \u003e Khu vực \u003e Thư mục con) và hệ thống gợi ý Cẩm nang \u0026 Tin bài du lịch tự động theo điểm đến.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

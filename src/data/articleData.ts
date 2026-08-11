@@ -90,6 +90,46 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
       text: 'Theo lời kể của các phật tử lâu năm, vào rạng sáng một ngày cuối năm 2005, ngư dân vùng biển gần đó phát hiện một pho tượng Phật bằng gỗ lim nguyên khối đang trôi dạt tấp vào bãi cát sau nhiều ngày sóng lớn. Tượng cao khoảng 1,6 m, dù thấm nước biển nhưng đường nét điêu khắc vẫn giữ được vẻ uy nghiêm, hiền từ và không hề bị mối mọt xâm hại.'
     },
     {
+      type: 'subdestinations-widget',
+      subdestinationsWidget: {
+        title: 'Gợi ý điểm đến du lịch nổi bật tại Đắk Lắk',
+        items: [
+          {
+            id: 'dak-lak-dray-nur',
+            title: 'Du khách đổ về ngắm thác Dray Nur mùa nước đổ đẹp như tranh vẽ',
+            image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: false,
+            commentsCount: 21,
+            url: '#'
+          },
+          {
+            id: 'dak-lak-coffee-museum',
+            title: 'Bảo tàng Thế giới Cà phê Buôn Ma Thuột ghi điểm nhờ kiến trúc nhà dài',
+            image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: true,
+            commentsCount: 103,
+            url: '#'
+          },
+          {
+            id: 'dak-lak-lak-lake',
+            title: 'Chèo thuyền độc mộc ngắm bình minh bình yên trên Hồ Lắk rộng lớn',
+            image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: false,
+            commentsCount: 35,
+            url: '#'
+          },
+          {
+            id: 'dak-lak-buon-don',
+            title: 'Cầu treo Buôn Đôn bắc qua sông Sêrêpôk thu hút hàng nghìn khách tham quan',
+            image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: true,
+            commentsCount: 48,
+            url: '#'
+          }
+        ]
+      }
+    },
+    {
       type: 'quote',
       quoteText: 'Khi hay tin có pho tượng Bồ Tát trôi dạt vào bờ, nhà chùa cùng phật tử và chính quyền địa phương đã cẩn trọng thỉnh tượng về chùa tu bổ, làm lễ an vị. Từ đó đến nay, rất đông du khách đến chiêm bái, cầu bình an cho gia đình và cầu cho quốc thái dân an.',
       quoteAuthor: 'Sư thầy trụ trì chùa Phước Điền chia sẻ với VnExpress'

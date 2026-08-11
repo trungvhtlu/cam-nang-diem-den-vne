@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageSquare, Facebook, Link as LinkIcon, Check, ChevronRight, Sparkles } from 'lucide-react';
+import { MessageSquare, Facebook, Link as LinkIcon, Check, ChevronRight, Sparkles, Camera } from 'lucide-react';
 import { ArticleData } from '../types';
 
 interface ArticleContentProps {
@@ -115,6 +115,61 @@ export const ArticleContent: React.FC<ArticleContentProps> = ({
                     </li>
                   ))}
                 </ul>
+              </div>
+            );
+          }
+          if (sec.type === 'subdestinations-widget' && sec.subdestinationsWidget) {
+            const widget = sec.subdestinationsWidget;
+            return (
+              <div key={idx} className="my-8 pt-3 pb-4 border-t border-b border-stone-200/90 font-sans">
+                {widget.title && (
+                  <div className="flex items-center space-x-2 mb-3">
+                    <span className="w-2 h-2 rounded-full bg-red-700"></span>
+                    <h4 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-red-700">
+                      {widget.title}
+                    </h4>
+                  </div>
+                )}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4">
+                  {widget.items.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.url || '#'}
+                      className="group flex flex-col space-y-2 cursor-pointer"
+                    >
+                      {/* Image Thumbnail with Optional Camera Icon Badge */}
+                      <div className="relative w-full aspect-[16/10] bg-stone-100 overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        />
+                        {item.hasCameraIcon && (
+                          <div className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur-xs text-white p-1 rounded-xs flex items-center justify-center">
+                            <Camera className="w-3.5 h-3.5 text-white fill-white/20" />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Headline Title */}
+                      <div className="flex-1">
+                        <h5
+                          className="text-stone-900 group-hover:text-red-700 font-bold text-sm sm:text-[15px] leading-snug transition-colors"
+                          style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+                        >
+                          {item.title}
+                          {item.commentsCount !== undefined && (
+                            <span className="inline-flex items-center space-x-1 text-xs font-normal text-stone-500 ml-1.5 whitespace-nowrap">
+                              <MessageSquare className="w-3.5 h-3.5 text-stone-400 fill-stone-300 inline" />
+                              <span>{item.commentsCount}</span>
+                            </span>
+                          )}
+                        </h5>
+                      </div>
+                    </a>
+                  ))}
+                </div>
               </div>
             );
           }

@@ -80,6 +80,15 @@ export interface CommentItem {
   }[];
 }
 
+export interface SubDestinationItem {
+  id: string;
+  title: string;
+  image: string;
+  hasCameraIcon?: boolean;
+  commentsCount?: number;
+  url?: string;
+}
+
 export interface ArticleData {
   id: string;
   title: string;
@@ -95,13 +104,17 @@ export interface ArticleData {
     duration: string;
   }[];
   contentSections: {
-    type: 'paragraph' | 'image' | 'quote' | 'infobox';
+    type: 'paragraph' | 'image' | 'quote' | 'infobox' | 'subdestinations-widget';
     text?: string;
     image?: ArticleImage;
     quoteText?: string;
     quoteAuthor?: string;
     infoboxTitle?: string;
     infoboxItems?: string[];
+    subdestinationsWidget?: {
+      title?: string;
+      items: SubDestinationItem[];
+    };
   }[];
   manualRelatedArticles: RelatedManualArticle[];
   autoRecommendations: {

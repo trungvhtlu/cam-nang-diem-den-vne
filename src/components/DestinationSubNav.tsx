@@ -15,10 +15,7 @@ export const NAV_TABS = [
   { id: 'cam-nang', label: 'Cẩm nang' },
   { id: 'vui-choi', label: 'Vui chơi' },
   { id: 'luu-tru', label: 'Lưu trú' },
-  { id: 'am-thuc', label: 'Ẩm thực' },
-  { id: 'check-in', label: 'Check-in' },
-  { id: 'lich-trinh-24h', label: 'Lịch trình 24h' },
-  { id: 'tour-trai-nghiem', label: 'Tour & Trải nghiệm' }
+  { id: 'am-thuc', label: 'Ẩm thực' }
 ];
 
 export const DestinationSubNav: React.FC<DestinationSubNavProps> = ({

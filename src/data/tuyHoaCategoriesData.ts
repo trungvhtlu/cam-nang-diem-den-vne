@@ -16,11 +16,15 @@ export interface AudienceGuideItem {
   target: string;
   recommendation: string;
   suitableDestinations: string;
+  image?: string;
+  imageCaption?: string;
 }
 
 export interface WhyVisitPoint {
   title: string;
   description: string;
+  image?: string;
+  imageCaption?: string;
 }
 
 export interface SubCategoryData {
@@ -33,6 +37,7 @@ export interface SubCategoryData {
   whyVisitPoints?: WhyVisitPoint[];
   audienceGuide?: AudienceGuideItem[];
   overviewCoverImage?: string;
+  overviewCoverCaption?: string;
   items: SubCategoryItem[];
 }
 
@@ -51,35 +56,48 @@ export const TUY_HOA_SUB_CATEGORIES: Record<string, SubCategoryData> = {
     whyVisitPoints: [
       {
         title: 'Kỳ quan Thiên nhiên & Địa chất Độc nhất',
-        description: 'Sở hữu Gành Đá Đĩa - một trong 4 ghềnh đá đĩa tự nhiên kỳ vĩ nhất thế giới cùng dải bờ biển Bãi Xép hoang sơ ngập tràn xương rồng dại.'
+        description: 'Sở hữu Gành Đá Đĩa - một trong 4 ghềnh đá đĩa tự nhiên kỳ vĩ nhất thế giới cùng dải bờ biển Bãi Xép hoang sơ ngập tràn xương rồng dại. Những vách đá bazan uốn lượn nhô ra biển trời xanh ngắt tạo nên không gian tuyệt mỹ hiếm nơi nào so sánh được.',
+        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Gành Đá Đĩa — Kiệt tác địa chất tự nhiên 200 triệu năm độc đáo bên bờ biển Phú Yên.'
       },
       {
         title: 'Trải nghiệm Văn hóa & Di sản Đong đầy',
-        description: 'Từ Tháp Nhạn Champa cổ kính ngàn năm tuổi đến Quảng trường Tháp Nghinh Phong đạt giải thưởng kiến trúc châu Á.'
+        description: 'Thành phố mang đậm chiều sâu di sản với Tháp Nhạn Champa cổ kính ngàn năm tuổi đứng sừng sững trên đỉnh núi Nhạn, soi bóng xuống dòng sông Đà Rằng hiền hòa. Ngay sát đó là Quảng trường Tháp Nghinh Phong — công trình đại diện cho sự vươn mình hiện đại đã đoạt giải thưởng kiến trúc thế giới.',
+        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Tháp Nghinh Phong rực rỡ ánh đèn về đêm bên bờ biển Tuy Hoà.'
       },
       {
         title: 'Không gian Yên bình & Môi trường Trong lành',
-        description: 'Môi trường sinh thái chưa bị thương mại hóa, con người Tuy Hoà chân chất hiền hòa, chi phí tham quan cực kỳ hợp lý.'
+        description: 'Môi trường sinh thái biển tại Tuy Hoà còn giữ nguyên nét hoang sơ, hoàn toàn không bị bê tông hóa hay thương mại hóa xô xồ. Du khách đến đây dễ dàng cảm nhận nhịp sống chậm rãi, không khí mặn mòi dễ chịu và sự mến khách chân chất của con người xứ Nẫu.',
+        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Đồi cỏ Bãi Xép rợp bóng xương rồng nhìn ra đại dương bao la.'
       }
     ],
     audienceGuide: [
       {
         target: 'Gia đình có trẻ nhỏ & Người cao tuổi',
-        recommendation: 'Nên ưu tiên các điểm di chuyển thuận tiện, không gian rộng rãi bằng phẳng như Quảng trường Tháp Nghinh Phong và Tháp Nhạn.',
-        suitableDestinations: 'Tháp Nghinh Phong, Tháp Nhạn, Công viên ven biển Tuy Hòa'
+        recommendation: 'Nên ưu tiên các tuyến điểm di chuyển bằng phẳng, hạ tầng giao thông thuận tiện và không gian thoáng đãng rộng rãi. Quảng trường Tháp Nghinh Phong và khu vực Công viên biển Tuy Hòa là nơi lý tưởng để dạo bộ hít thở không khí biển, trong khi Tháp Nhạn có đường bê tông và xe điện hỗ trợ đưa lên tận đỉnh núi.',
+        suitableDestinations: 'Tháp Nghinh Phong, Tháp Nhạn, Công viên ven biển Tuy Hòa',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Bờ biển Tuy Hoà rộng lớn bằng phẳng phù hợp cho các gia đình dạo chơi an toàn.'
       },
       {
         target: 'Giới trẻ, Phượt thủ & Tín đồ Nhiếp ảnh',
-        recommendation: 'Thích hợp chinh phục các danh thắng thiên nhiên kỳ vĩ, săn khung hình đại dương ngoại cảnh góc rộng ngoạn mục.',
-        suitableDestinations: 'Gành Đá Đĩa, Bãi Xép, Mũi Điện, Cầu gỗ Ông Cọp'
+        recommendation: 'Hành trình tuyệt vời nhất là thuê xe máy vi vu các tuyến đường ven biển nối liền từ Nam ra Bắc. Bạn có thể dậy sớm lúc 4h sáng chinh phục Mũi Điện đón bình minh sớm nhất đất liền, ghé Bãi Xép ngắm thảm cỏ hoa vàng xương rồng, và kết thúc ngày bằng buổi chiều lộng gió trên Cầu gỗ Ông Cọp.',
+        suitableDestinations: 'Gành Đá Đĩa, Bãi Xép, Mũi Điện, Cầu gỗ Ông Cọp',
+        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Cầu gỗ Ông Cọp mộc mạc - điểm dừng chân lý tưởng cho các bạn trẻ mê nhiếp ảnh.'
       },
       {
         target: 'Cặp đôi & Khách yêu Văn hóa Lịch sử',
-        recommendation: 'Lựa chọn tuyệt vời cho các buổi chiều ngắm hoàng hôn lãng mạn bên sông Đà Rằng và thưởng thức nghệ thuật Chăm cổ.',
-        suitableDestinations: 'Tháp Nhạn chiều muộn, Bãi Xép hoàng hôn, Vịnh Vũng Rô'
+        recommendation: 'Tuy Hoà mang lại không gian vô cùng lãng mạn cho những chuyến đi hai người. Hãy dành khoảng thời gian chiều muộn lắng nghe tiếng sóng biển vỗ về tại Bãi Xép, hay ngắm nhìn ánh hoàng hôn buông xuống dòng sông Đà Rằng rực rỡ từ chân Tháp Nhạn Champa.',
+        suitableDestinations: 'Tháp Nhạn chiều muộn, Bãi Xép hoàng hôn, Vịnh Vũng Rô',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Hoàng hôn thanh bình lung linh soi bóng bên Tháp Nhạn Champa.'
       }
     ],
     overviewCoverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+    overviewCoverCaption: 'Khung cảnh bãi biển Tuy Hoà tuyệt đẹp rợp bóng dừa xanh bãi cát vàng. Ảnh: VnExpress',
     items: [
       {
         id: 'item-nghinh-phong',
@@ -163,36 +181,49 @@ export const TUY_HOA_SUB_CATEGORIES: Record<string, SubCategoryData> = {
     ],
     whyVisitPoints: [
       {
-        title: 'Vị trí Đa dạng & View Biển Tuyệt Đẹp',
-        description: 'Nhiều khách sạn & resort nằm sát biển Độc Lập, cho phép du khách ngắm nhìn bình minh rực rỡ ngay từ ban công phòng ngủ.'
+        title: 'Vị trí Đa dạng & Tầm nhìn Đại dương Tuyệt đẹp',
+        description: 'Tuyến đường biển Độc Lập quy tụ hàng loạt resort và khách sạn tầm nhìn hướng biển. Từ ban công phòng nghỉ, du khách có thể đón trọn bình minh rực rỡ nhô lên từ biển Đông và lắng nghe tiếng sóng vỗ rì rào suốt đêm.',
+        image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Resort 5 sao ven biển Độc Lập với hồ bơi vô cực nhìn ra đại dương.'
       },
       {
         title: 'Chi phí Lưu trú Cực kỳ Hợp lý',
-        description: 'Giá phòng tại Tuy Hoà luôn dễ chịu hơn rõ rệt so với Nha Trang hay Quy Nhơn, chi phí dịch vụ đi kèm vô cùng bình dân.'
+        description: 'So với các thành phố biển lân cận như Quy Nhơn hay Nha Trang, giá phòng nghỉ tại Tuy Hoà mềm hơn đáng kể ở tất cả các phân khúc. Với ngân sách từ 1.200.000 đến 2.000.000 VNĐ, du khách đã có thể tận hưởng không gian nghỉ dưỡng chuẩn 4-5 sao đẳng cấp.',
+        image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Khu biệt thự nghỉ dưỡng Địa Trung Hải Stelia Beach Resort.'
       },
       {
-        title: 'Dịch vụ Thân thiện & Hiếu khách',
-        description: 'Đội ngũ nhân viên và chủ homestay bản địa luôn nồng hậu, sẵn sàng tư vấn lịch trình ăn uống và hỗ trợ thuê xe máy giá rẻ.'
+        title: 'Dịch vụ Thân thiện & Nồng hậu Bản địa',
+        description: 'Bên cạnh hạ tầng hiện đại, lòng hiếu khách của đội ngũ nhân viên dịch vụ và các chủ homestay là điểm cộng rất lớn. Du khách luôn được hỗ trợ tư vấn nhiệt tình về bản đồ ăn uống, thuê xe máy chất lượng cao và đặt tour du lịch giá tốt.',
+        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Không gian homestay xinh xắn gần gũi như ở nhà tại Tuy Hoà.'
       }
     ],
     audienceGuide: [
       {
         target: 'Gia đình & Du khách Nghỉ dưỡng Cao cấp',
-        recommendation: 'Nên ưu tiên các Resort 5 sao mặt biển đường Độc Lập để hưởng thụ tiện nghi hồ bơi, buffet ăn sáng và bãi tắm riêng an toàn.',
-        suitableDestinations: 'Rosa Alba Resort, Stelia Beach Resort, Sala Tuy Hoa'
+        recommendation: 'Các Resort 5 sao mặt biển đường Độc Lập là lựa chọn hoàn hảo. Khu nghỉ dưỡng cung cấp đầy đủ tiện ích như hồ bơi vô cực riêng cho trẻ em, nhà hàng buffet phong phú, spa chăm sóc sức khỏe và lối đi riêng ra bãi tắm biển an toàn.',
+        suitableDestinations: 'Rosa Alba Resort, Stelia Beach Resort, Sala Tuy Hoa',
+        image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Các khách sạn và resort cao cấp mặt biển đáp ứng hoàn hảo cho kỳ nghỉ gia đình.'
       },
       {
         target: 'Doanh nhân & Khách thích Tiện nghi Hiện đại',
-        recommendation: 'Phù hợp với các khách sạn căn hộ cao tầng ngay trung tâm đại lộ Hùng Vương, dễ di chuyển và view toàn cảnh thành phố.',
-        suitableDestinations: 'Mandala Wyndham Tuy Hòa, Kaya Hotel Tuy Hòa'
+        recommendation: 'Lựa chọn các tòa tháp khách sạn căn hộ cao tầng ngay mặt tiền Đại lộ Hùng Vương giúp di chuyển đến sân bay Tuy Hòa và các trung tâm hành chính chỉ trong vài phút, đồng thời thưởng thức tầm nhìn ôm trọn toàn cảnh thành phố.',
+        suitableDestinations: 'Mandala Wyndham Tuy Hòa, Kaya Hotel Tuy Hòa',
+        image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Căn hộ khách sạn cao tầng đại lộ Hùng Vương sang trọng.'
       },
       {
         target: 'Giới trẻ, Phượt thủ & Nhóm bạn tự túc',
-        recommendation: 'Nên chọn các Homestay vintage gần biển hoặc gần chợ đêm với chi phí hợp lý, góc chụp ảnh đẹp và tự do nấu nướng.',
-        suitableDestinations: 'Sam House, Joy House, Juliet\'s House Homestay'
+        recommendation: 'Các homestay vintage nằm sâu trong các con phố nhỏ gần biển hoặc gần chợ đêm Tuy Hòa mang đến không gian cực kỳ trẻ trung với giá chỉ từ 300.000 - 500.000 VNĐ/đêm, cho phép nhóm bạn tự do nấu nướng và giao lưu.',
+        suitableDestinations: 'Sam House, Joy House, Juliet\'s House Homestay',
+        image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Homestay phong cách mộc mạc ấm cúng thu hút giới trẻ.'
       }
     ],
     overviewCoverImage: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80',
+    overviewCoverCaption: 'Khu resort nghỉ dưỡng ven biển Độc Lập với không gian hồ bơi hướng biển Đông. Ảnh: VnExpress',
     items: [
       {
         id: 'item-rosa-alba',
@@ -271,35 +302,48 @@ export const TUY_HOA_SUB_CATEGORIES: Record<string, SubCategoryData> = {
     whyVisitPoints: [
       {
         title: 'Hải sản Đại dương Tươi Rói Đánh bắt Trong Ngày',
-        description: 'Phú Yên là thủ phủ cá ngừ đại dương của Việt Nam, hải sản từ cá, sò huyết đến mực tươi đều vô cùng chất lượng.'
+        description: 'Tuy Hoà nói riêng và Phú Yên nói chung được mệnh danh là thủ phủ cá ngừ đại dương của Việt Nam. Hải sản từ cá ngừ, sò huyết, tôm hùm cho đến mực ống đều được ngư dân đưa trực tiếp từ thuyền vào bến cảng mỗi sáng sớm, giữ nguyên độ ngọt thanh mặn mòi tự nhiên.',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Hải sản tươi sống vừa đánh bắt từ đại dương tại bến Tuy Hoà.'
       },
       {
-        title: 'Hương vị Nêm nếm Độc đáo & Khác biệt',
-        description: 'Sự kết hợp tinh tế giữa hẹ tươi, mắm nêm đậm đà và các loại rau thơm bản địa tạo nên phong vị không đâu sánh bằng.'
+        title: 'Hương vị Nêm nếm Độc đáo & Phong vị Bản địa',
+        description: 'Sự tài tình của người dân Tuy Hoà thể hiện ở cách kết hợp nguyên liệu dân dã như hẹ lá nhỏ ngạt ngào hương thơm, mắm nêm nguyên chất đượm vị biển và bánh tráng nướng giòn rụm. Món ăn mang hương vị vừa vặn, vừa đậm đà lại không gây cảm giác ngấy.',
+        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Mắt cá ngừ đại dương hầm thuốc bắc béo ngậy bổ dưỡng.'
       },
       {
-        title: 'Mức giá Bình dân & Không lo Bóp giá',
-        description: 'Tất cả các quán ăn ngon từ bình dân đến nhà hàng đều niêm yết giá công khai, chi phí cực kỳ thân thiện.'
+        title: 'Mức giá Bình dân & Khó nơi nào Sánh bằng',
+        description: 'Thưởng thức ẩm thực tại Tuy Hoà luôn mang lại niềm vui bất ngờ cho du khách nhờ mức giá rất bình dân. Từ các món ăn sáng nổi tiếng như bánh hỏi lòng heo (30k/dĩa) đến các thố mắt cá ngừ đại dương (40k/thố) hay đĩa sò huyết nướng mỡ hành đầy đặn đều vô cùng vừa túi tiền.',
+        image: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Đĩa Bánh hỏi lòng heo thoa dầu hẹ mộc mạc thơm lừng.'
       }
     ],
     audienceGuide: [
       {
-        target: 'Tín đồ Hải sản & Sành ăn',
-        recommendation: 'Bắt buộc phải ghé nhà chòi Đầm O Loan ăn sò huyết tươi nướng mỡ hành và chuỗi quán Mắt cá ngừ đại dương Bà Tám.',
-        suitableDestinations: 'Đầm O Loan, Quán Bà Tám Lê Duẩn, Hải sản Trần Phú'
+        target: 'Tín đồ Hải sản & Giới sành ăn',
+        recommendation: 'Không thể bỏ qua trải nghiệm ngồi trên nhà chòi gỗ bồng bềnh tại Đầm O Loan thưởng thức đĩa sò huyết nướng mỡ hành thơm lừng béo ngậy, kết hợp ghé nhà hàng Bà Tám trên đường Lê Duẩn thử hũ mắt cá ngừ hầm thuốc bắc trứ danh.',
+        suitableDestinations: 'Đầm O Loan, Quán Bà Tám Lê Duẩn, Hải sản Trần Phú',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Thở cùng không khí biển và thưởng thức hải sản tại nhà chòi Đầm O Loan.'
       },
       {
-        target: 'Gia đình & Đoàn đông người',
-        recommendation: 'Nên chọn các nhà hàng cơm niêu đặc sản hoặc nhà hàng hải sản ven biển đường Độc Lập để không gian thoáng mát.',
-        suitableDestinations: 'Cơm niêu Tuy Hòa, Nhà hàng Chúc Xói, Hải sản Quảng Đức'
+        target: 'Gia đình & Đoàn du khách đông người',
+        recommendation: 'Lựa chọn các nhà hàng cơm niêu đặc sản miền Trung hoặc các khu ẩm thực hải sản ven biển đường Độc Lập để có không gian rộng rãi, thoáng mát, phục vụ nhanh chóng và thực đơn đa dạng phù hợp cả khẩu vị người lớn lẫn trẻ em.',
+        suitableDestinations: 'Cơm niêu Tuy Hòa, Nhà hàng Chúc Xói, Hải sản Quảng Đức',
+        image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Các nhà hàng ẩm thực địa phương thoáng mát phù hợp cho đoàn đông người.'
       },
       {
         target: 'Giới trẻ & Du khách thích Khám phá Đường phố',
-        recommendation: 'Thích hợp trải nghiệm foodtour đêm càn quét bánh hỏi mắm hẹ, bánh xèo tôm nhảy, chè mâm 10 món và chả dăm cuốn lá lốt.',
-        suitableDestinations: 'Chợ đêm Tuy Hòa, Phố ăn uống Nguyễn Huệ & Lê Thánh Tôn'
+        recommendation: 'Hành trình Food Tour đêm càn quét khắp các ngóc ngách Tuy Hoà: Từ dĩa bánh xèo tôm nhảy giòn rụm đúc khuôn đất nung trên đường Lê Duẩn, tô bún sứa chả cá thanh ngọt trên phố Lê Thánh Tôn, đến mâm chè 10 món đủ hương vị béo ngọt.',
+        suitableDestinations: 'Chợ đêm Tuy Hòa, Phố ăn uống Nguyễn Huệ & Lê Thánh Tôn',
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Bún chả cá thu sứa tươi thanh ngọt đậm đà hương vị Tuy Hoà.'
       }
     ],
     overviewCoverImage: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
+    overviewCoverCaption: 'Món đặc sản Mắt cá ngừ đại dương hầm thuốc bắc béo ngậy bổ dưỡng Tuy Hoà. Ảnh: Ngọc Ngân',
     items: [
       {
         id: 'item-mat-ca-ngu',
@@ -360,244 +404,6 @@ export const TUY_HOA_SUB_CATEGORIES: Record<string, SubCategoryData> = {
         location: 'Đường Lê Duẩn & Trần Quý Cáp, Tuy Hòa',
         price: '10.000 - 15.000 VNĐ / cái',
         highlights: ['Vỏ bánh giòn tan đúc khuôn', 'Tôm tươi ngọt thịt', 'Mắm nêm chuẩn vị miền Trung']
-      }
-    ]
-  },
-
-  'check-in': {
-    id: 'check-in',
-    slug: 'check-in',
-    title: 'Check-in Tuy Hoà',
-    overviewTitle: 'Tổng quan Tọa độ "Sống ảo" & Check-in Rực rỡ Tuy Hoà',
-    overviewText: 'Tuy Hoà là thiên đường chụp ảnh check-in bối cảnh đa dạng bậc nhất miền Trung, nơi sự hoang sơ tự nhiên hòa quyện cùng công trình biểu tượng hiện đại.',
-    overviewParagraphs: [
-      'Trong giới trẻ và các tín đồ mê nhiếp ảnh du lịch, Tuy Hoà (Phú Yên) được mệnh danh là "thánh địa sống ảo" bởi khả năng cho ra đời những bức ảnh ngoại cảnh đẹp không góc chết. Tùy thuộc vào phong cách bạn hướng đến, Tuy Hoà luôn có những tọa độ tương ứng nâng tầm bộ ảnh du lịch của bạn.',
-      'Nếu yêu thích phong cách hiện đại, cá tính: Quảng trường Tháp Nghinh Phong rực rỡ dưới ánh nắng ban ngày và hiệu ứng đèn laser ảo diệu về đêm là bối cảnh góc rộng hoàn hảo. Nếu say đắm vẻ đẹp mộng mơ, trong trẻo: Bãi Xép với đồi cỏ hoa vàng nhô ra biển ngợp bóng xương rồng dại sẽ mang đến cảm giác chuẩn phim điện ảnh. Nếu ưa thích nét đẹp hoài niệm mộc mạc: Cầu gỗ Ông Cọp lúc chiều tà soi bóng mặt nước hay Ngọn Hải Đăng Mũi Điện với con đường đá uốn lượn ven bờ biển xanh ngọc bích sẽ lưu lại trọn vẹn những khoảnh khắc thanh xuân đắt giá.'
-    ],
-    whyVisitPoints: [
-      {
-        title: 'Đa dạng Bối cảnh & Tông màu Chụp ảnh',
-        description: 'Tụ hội đủ cả phong cảnh hiện đại, cổ kính, đồi cỏ mộng mơ, vách đá kỳ vĩ và đại dương xanh bao la.'
-      },
-      {
-        title: 'Ánh sáng Biển Tự nhiên Tuyệt đẹp',
-        description: 'Nắng Tuy Hoà chan hòa rạng rỡ, giúp các bức ảnh luôn đạt độ trong trẻo cao mà không cần chỉnh sửa phức tạp.'
-      },
-      {
-        title: 'Không gian Thoáng đãng không Chen chúc',
-        description: 'Nhiều điểm check-in có diện tích rất rộng, giúp bạn dễ dàng canh góc máy cá nhân mà không vướng nhiều người.'
-      }
-    ],
-    audienceGuide: [
-      {
-        target: 'Tín đồ Phong cách Mộng mơ / Vintage',
-        recommendation: 'Nên diện trang phục váy maxi nhẹ nhàng, nón lá khi chụp ảnh tại đồi cỏ Bãi Xép và Cầu gỗ Ông Cọp.',
-        suitableDestinations: 'Bãi Xép, Cầu gỗ Ông Cọp, Đồi cát Từ Vân'
-      },
-      {
-        target: 'Tín đồ Phong cách Hiện đại / Chic & High-Fashion',
-        recommendation: 'Lựa chọn outfit đơn sắc cá tính, tận dụng mảng đá hình trụ ngoạn mục của Tháp Nghinh Phong làm nền.',
-        suitableDestinations: 'Quảng trường Tháp Nghinh Phong, Công viên bờ biển Tuy Hòa'
-      },
-      {
-        target: 'Nhiếp ảnh gia & Khách săn Bức ảnh Đại dương kỳ vĩ',
-        recommendation: 'Mang theo ống kính góc rộng, flycam để bắt trọn đường cong đại dương tại Gành Đá Đĩa và Mũi Điện.',
-        suitableDestinations: 'Gành Đá Đĩa, Mũi Điện - Bãi Môn, Vịnh Vũng Rô'
-      }
-    ],
-    overviewCoverImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80',
-    items: [
-      {
-        id: 'checkin-nghinh-phong-dem',
-        title: 'Tháp Nghinh Phong lên đèn lung linh về đêm',
-        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
-        summary: 'Góc máy quay ngược sáng từ Quảng trường biển ngắm tòa tháp Nghinh Phong rực rỡ sắc màu laser khói sương, góc check-in không thể thiếu khi đến Tuy Hoà.',
-        categoryTag: 'Góc Đêm Rực Rỡ',
-        readTime: '3 phút đọc',
-        rating: 4.9,
-        location: 'Quảng trường Nghinh Phong, Tuy Hòa',
-        highlights: ['Trình diễn ánh sáng laser', 'Không gian quảng trường biển rộng rãi', 'Góc chụp góc rộng ngoạn mục']
-      },
-      {
-        id: 'checkin-bai-xep-xuong-rong',
-        title: 'Bãi Xép - Rặng xương rồng đồi cỏ view biển xanh',
-        image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tọa độ đồi cỏ nhô ra biển rộn ràng hoa vàng và hàng xương rồng gai góc, tạo nên background thiên nhiên mộng mơ chuẩn phim Hàn Quốc.',
-        categoryTag: 'Background Điện ảnh',
-        readTime: '4 phút đọc',
-        rating: 4.92,
-        location: 'Bãi Xép, Tuy An',
-        highlights: ['Khung cảnh đồi cỏ xương rồng', 'Biển xanh cát trắng trải dài', 'Thích hợp outfit váy maxi, nón lá']
-      },
-      {
-        id: 'checkin-hoang-hon-cau-ong-cop',
-        title: 'Khung cảnh hoàng hôn Cầu gỗ Ông Cọp',
-        image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
-        summary: 'Bóng cầu gỗ mộc mạc trải dài trên mặt nước mênh mông lúc ánh chiều tà buông xuống, bức tranh bình yên đậm chất làng quê miền Trung.',
-        categoryTag: 'Góc Chiều Tà',
-        readTime: '3 phút đọc',
-        rating: 4.85,
-        location: 'Cầu gỗ Ông Cọp, Tuy An',
-        highlights: ['Hoàng hôn soi bóng sông', 'Cầu gỗ dài 800m mộc mạc', 'Góc chụp silhouette ngược sáng']
-      },
-      {
-        id: 'checkin-mui-dien-binh-minh',
-        title: 'Ngọn Hải Đăng Mũi Điện - Đoạn đường uốn lượn ven biển',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-        summary: 'Cung đường bậc thang đá dẫn lên hải đăng ngợp bóng cây cối, mở ra tầm nhìn xuống bãi Môn nước xanh trong vắt tận đáy.',
-        categoryTag: 'Cực Đông Rực Rỡ',
-        readTime: '4 phút đọc',
-        rating: 4.88,
-        location: 'Mũi Điện, Đông Hòa',
-        highlights: ['Bậc thang đá ven biển', 'Biển xanh ngọc bích Bãi Môn', 'Cột mốc Cực Đông đất liền']
-      }
-    ]
-  },
-
-  'lich-trinh-24h': {
-    id: 'lich-trinh-24h',
-    slug: 'lich-trinh-24h',
-    title: 'Lịch trình 24h Tuy Hoà',
-    overviewTitle: 'Tổng quan Lịch trình & Hành trình 24h Tối ưu Tuy Hoà',
-    overviewText: 'Sắp xếp lịch trình khoa học giúp bạn tối ưu hóa thời gian di chuyển, thu trọn những khung giờ đẹp nhất của đại dương và tận hưởng tối đa cảnh sắc Tuy Hoà.',
-    overviewParagraphs: [
-      'Do các điểm tham quan nổi tiếng của Phú Yên trải dài trên cung đường biển từ Phía Bắc (Tuy An, Sông Cầu) đến Phía Nam (Đông Hòa), việc thiết lập một lịch trình khoa học đóng vai trò quyết định giúp bạn có một chuyến đi vừa vui vẻ, vừa tiết kiệm sức lực và chi phí.',
-      'Dù bạn chọn hành trình siêu tốc 24h hay thong dong 48h nghỉ cuối tuần, nguyên tắc vàng khi du lịch Tuy Hoà là: Sáng sớm dành cho các điểm thiên nhiên cực Đông đón ánh bình minh rạng rỡ (Mũi Điện, Bãi Môn); Trưa dừng chân thưởng thức tiệc hải sản tại các nhà chòi ven đầm (Đầm O Loan); Chiều muộn ghé thăm danh thắng địa chất (Gành Đá Đĩa, Bãi Xép); và Tối mát mẻ hòa mình vào không gian Quảng trường Tháp Nghinh Phong hoặc càn quét các quán đặc sản nội thành.'
-    ],
-    whyVisitPoints: [
-      {
-        title: 'Tối ưu Thời gian Di chuyển',
-        description: 'Thiết kế theo dạng tuyến liên tục (Bắc - Nam - Nội thành), loại bỏ quãng đường di chuyển vòng quanh lãng phí.'
-      },
-      {
-        title: 'Bắt trọn Khung Giờ Đẹp Nhất',
-        description: 'Giúp bạn có mặt ở Mũi Điện đúng lúc bình minh mọc và Bãi Xép/Cầu Ông Cọp đúng lúc hoàng hôn buông xuống.'
-      },
-      {
-        title: 'Phù hợp mọi Quỹ Thời gian & Ngân sách',
-        description: 'Tùy chỉnh linh hoạt từ chuyến đi phượt bụi 300k đến kỳ nghỉ dưỡng gia đình bằng xe ô tô du lịch.'
-      }
-    ],
-    audienceGuide: [
-      {
-        target: 'Phượt thủ & Giới trẻ đi Xe máy',
-        recommendation: 'Nên chọn Lịch trình 24h Siêu tốc (Săn bình minh Mũi Điện + Bãi Xép + Foodtour 300k).',
-        suitableDestinations: 'Mũi Điện, Bãi Xép, Gành Đá Đĩa, Phố ăn uống đêm'
-      },
-      {
-        target: 'Gia đình & Đoàn du khách Ô tô',
-        recommendation: 'Nên chọn Lịch trình 48h thong dong nghỉ tại Resort Tuy Hòa và đi xe du lịch tham quan danh thắng Bắc Phú Yên.',
-        suitableDestinations: 'Resort Độc Lập, Đầm O Loan, Tháp Nghinh Phong, Tháp Nhạn'
-      }
-    ],
-    overviewCoverImage: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
-    items: [
-      {
-        id: 'lt-24h-tron-ven',
-        title: 'Lịch trình 24h trọn vẹn Tuy Hoà: Bình minh Mũi Điện đến đêm Nghinh Phong',
-        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80',
-        summary: 'Hành trình 24h đong đầy cảm xúc dành cho các bạn trẻ phượt xe máy: 4h30 săn bình minh Mũi Điện -> Ăn sáng bánh hỏi mắm hẹ -> Chiều vi vu Gành Đá Đĩa & Bãi Xép -> Tối ăn mắt cá ngừ & dạo biển.',
-        categoryTag: '24h Siêu Tốc',
-        readTime: '6 phút đọc',
-        rating: 4.9,
-        location: 'Khắp các điểm Tuy Hòa & phụ cận',
-        highlights: ['Đón bình minh Cực Đông', 'Thưởng thức trọn vẹn đặc sản', 'Check-in đủ các điểm hot nhất']
-      },
-      {
-        id: 'lt-48h-tuy-hoa-quy-nhon',
-        title: 'Lịch trình 48h kết nối tuyến du lịch Tuy Hoà - Quy Nhơn',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tuyến đường di chuyển ven biển nối liền Tuy Hoà và Quy Nhơn qua Cầu gỗ Ông Cọp, Đầm O Loan, Kỳ Co và Eo Gió — hành trình kết nối 2 thiên đường biển xanh Nam Trung Bộ.',
-        categoryTag: 'Liên Tuyến 2 Tỉnh',
-        readTime: '8 phút đọc',
-        rating: 4.93,
-        location: 'Tuy Hòa (Phú Yên) - Quy Nhơn (Bình Định)',
-        highlights: ['Cung đường biển đẹp nhất miền Trung', 'Thưởng thức ẩm thực 2 tỉnh', 'Tiết kiệm thời gian di chuyển']
-      },
-      {
-        id: 'lt-am-thuc-24h',
-        title: 'Lịch trình Food Tour 24h "Oanh tạc" ẩm thực Tuy Hoà với 300k',
-        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
-        summary: 'Gợi ý chuỗi 6 cữ ăn từ sáng đến đêm muộn tại Tuy Hòa: Bánh hỏi mắm hẹ, Bún chả cá, Bánh xèo tôm nhảy, Chè mâm 10 món, Mắt cá ngừ hầm thuốc bắc & Chả dăm cuốn lá lốt.',
-        categoryTag: 'Food Tour 300k',
-        readTime: '5 phút đọc',
-        rating: 4.88,
-        location: 'Nội thành Tuy Hòa',
-        highlights: ['Ăn no nê chỉ 300k/người', 'Toàn các quán truyền thống lâu đời', 'Bản đồ quán chi tiết']
-      }
-    ]
-  },
-
-  'tour-trai-nghiem': {
-    id: 'tour-trai-nghiem',
-    slug: 'tour-trai-nghiem',
-    title: 'Tour & Trải nghiệm Tuy Hoà',
-    overviewTitle: 'Tổng quan Tour Du Lịch & Trải nghiệm Thực Tế Tuy Hoà',
-    overviewText: 'Lựa chọn các chương trình Tour & Trải nghiệm giúp bạn tận hưởng trọn vẹn chuyến đi Tuy Hoà an nhàn, an toàn và tràn ngập những kỉ niệm giàu cảm xúc.',
-    overviewParagraphs: [
-      'Đối với du khách đi cùng gia đình, nhóm người lớn tuổi hoặc những ai muốn chuyến đi thư thái không cần tự mày mò đường xá, dịch vụ Tour & Trải nghiệm trọn gói 1 ngày tại Tuy Hoà chính là lựa chọn tối ưu hàng đầu.',
-      'Các chương trình tour ghép 1 ngày được thiết kế vô cùng bài bản: Xe ô tô du lịch đời mới đưa đón tận nơi tại khách sạn, hướng dẫn viên am hiểu địa phương thuyết minh lôi cuốn và nhiệt tình chụp ảnh cho du khách. Thêm vào đó, du khách còn được thưởng thức tiệc hải sản tươi ngon đầy đặn tại Đầm O Loan và trải nghiệm các hoạt động thể thao biển năng động như chèo SUP ngắm bình minh hay chài lưới cùng ngư dân bản địa.'
-    ],
-    whyVisitPoints: [
-      {
-        title: 'An toàn & Thuận tiện Tuyệt đối',
-        description: 'Xe máy lạnh đưa đón tận nơi, không lo nắng nóng, mưa gió hay trắc trở đường xá.'
-      },
-      {
-        title: 'Dịch vụ Bao trọn & Tiết kiệm Chi phí',
-        description: 'Bao gồm trọn gói vé tham quan, bữa ăn hải sản Đầm O Loan, bảo hiểm du lịch và hdv đồng hành.'
-      },
-      {
-        title: 'Trải nghiệm Độc đáo Đáng nhớ',
-        description: 'Cung cấp các hoạt động thể thao biển như chèo SUP, đi thuyền ngư dân chài lưới độc đáo.'
-      }
-    ],
-    audienceGuide: [
-      {
-        target: 'Khách Gia đình & Người lớn tuổi',
-        recommendation: 'Nên đặt Tour ghép 1 ngày danh thắng Bắc Phú Yên để đi lại thoải mái, có xe máy lạnh và ăn uống chu đáo.',
-        suitableDestinations: 'Tour Gành Đá Đĩa - Bãi Xép - Đầm O Loan 1 ngày'
-      },
-      {
-        target: 'Giới trẻ Năng động & Thích Thể thao',
-        recommendation: 'Nên tham gia Tour chèo SUP ngắm bình minh Bãi Môn để có khoảnh khắc vận động rực rỡ và ảnh flycam chất lượng.',
-        suitableDestinations: 'Tour chèo SUP Bãi Môn, Tour ngư dân Đầm O Loan'
-      }
-    ],
-    overviewCoverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
-    items: [
-      {
-        id: 'tour-1day-phu-yen',
-        title: 'Tour ghép 1 ngày: Gành Đá Đĩa - Bãi Xép - Đầm O Loan - Mằng Lăng',
-        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tour 1 ngày đong đầy nhất khám phá trọn vẹn danh thắng Bắc Phú Yên, bao gồm xe đưa đón tại khách sạn Tuy Hòa, vé tham quan & ăn trưa tiệc hải sản Đầm O Loan.',
-        categoryTag: 'Tour Hot 1 Ngày',
-        readTime: '5 phút đọc',
-        rating: 4.95,
-        price: 'Từ 650.000 VNĐ / khách',
-        highlights: ['Khám phá trọn gói danh thắng Bắc Phú Yên', 'Ăn trưa hải sản Đầm O Loan tươi ngon', 'Hướng dẫn viên chụp ảnh nhiệt tình']
-      },
-      {
-        id: 'tour-binh-minh-sup',
-        title: 'Tour chèo SUP ngắm bình minh Bãi Môn - Mũi Điện',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-        summary: 'Trải nghiệm thể thao biển sôi động chèo thuyền SUP trên làn nước ngọc bích Bãi Môn lúc mặt trời mọc, chụp ảnh flycam ấn tượng từ trên cao.',
-        categoryTag: 'Trải nghiệm Thể thao',
-        readTime: '4 phút đọc',
-        rating: 4.9,
-        price: 'Từ 450.000 VNĐ / khách',
-        highlights: ['Chèo SUP trên biển ngọc bích', 'Tặng bộ ảnh & clip flycam cao cấp', 'An toàn có hdv đi kèm']
-      },
-      {
-        id: 'tour-ngu-dan-o-loan',
-        title: 'Trải nghiệm đi thuyền bắt hải sản cùng ngư dân Đầm O Loan',
-        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
-        summary: 'Hóa thân thành ngư dân bản địa đi thuyền chài vớt sò huyết, bắt cua đầm và thưởng thức hải sản chế biến ngay trên chòi gỗ giữa đại dương.',
-        categoryTag: 'Trải nghiệm Độc đáo',
-        readTime: '5 phút đọc',
-        rating: 4.88,
-        price: 'Từ 350.000 VNĐ / khách',
-        highlights: ['Hóa thân ngư dân chài lưới', 'Thưởng thức hải sản vừa đánh bắt', 'Cảnh quan hoàng hôn trên đầm']
       }
     ]
   }

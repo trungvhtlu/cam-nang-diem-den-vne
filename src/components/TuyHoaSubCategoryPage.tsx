@@ -3,7 +3,6 @@ import {
   ChevronRight, 
   MapPin, 
   Clock, 
-  Star, 
   Tag, 
   ArrowRight, 
   Compass, 
@@ -28,121 +27,216 @@ export const TuyHoaSubCategoryPage: React.FC<TuyHoaSubCategoryPageProps> = ({
   onNavigateToGuidePage
 }) => {
   return (
-    <div className="w-full text-stone-900 leading-relaxed font-sans">
-      {/* 2. RICH OVERVIEW SECTION */}
-      <section className="bg-gradient-to-b from-[#F2F0E8] via-[#FAF9F5] to-[#FDFCF8] border-b border-stone-200 py-8 sm:py-12 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto space-y-8">
+    <div className="w-full text-stone-900 leading-relaxed font-sans bg-[#FDFCF8]">
+      {/* 2. RICH OVERVIEW SECTION (VNEXPRESS EDITORIAL STYLE MATCHING SCREENSHOT) */}
+      <section className="bg-[#FDFCF8] border-b border-stone-200/80 py-6 sm:py-10 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto space-y-8">
           
-          {/* Header Title & Tag */}
+          {/* Header Title & Breadcrumb */}
           <div className="space-y-3">
-            <div className="inline-flex items-center space-x-2 text-xs font-bold text-red-700 uppercase tracking-widest bg-red-100/80 border border-red-200 px-3 py-1 rounded-full">
-              <Compass className="w-3.5 h-3.5" />
-              <span>Chuyên mục: {categoryData.title}</span>
+            <div className="flex items-center space-x-2 border-b border-stone-200/80 pb-3 text-xs text-stone-500 font-sans">
+              <span className="font-bold text-red-700 uppercase tracking-wider">
+                {categoryData.title}
+              </span>
+              <span>•</span>
+              <span className="font-medium text-stone-600">Cẩm nang Du lịch Tuy Hoà (Phú Yên)</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-stone-900 leading-tight">
+            <h1 
+              className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] leading-tight pt-1"
+              style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+            >
               {categoryData.overviewTitle}
             </h1>
           </div>
 
-          {/* Cover Image Banner (SWAPPED TO BE ABOVE OVERVIEW NARRATIVE) */}
-          {categoryData.overviewCoverImage && (
-            <div className="relative w-full h-60 sm:h-80 md:h-96 rounded-2xl overflow-hidden shadow-sm border border-stone-200 group">
-              <img
-                src={categoryData.overviewCoverImage}
-                alt={categoryData.overviewTitle}
-                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-5 sm:p-8">
-                <div className="text-white space-y-1.5 max-w-3xl">
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-950/60 px-2.5 py-1 rounded border border-amber-400/30">
-                    Khám phá Tuy Hoà (Phú Yên)
-                  </span>
-                  <h3 className="text-lg sm:text-2xl font-bold text-white">
-                    {categoryData.title} — Trải nghiệm không thể bỏ lỡ
-                  </h3>
-                  <p className="text-xs sm:text-sm text-stone-200">
-                    Cẩm nang tổng hợp chi tiết thông tin, vị trí, giá cả và kinh nghiệm thực tế được chọn lọc bởi đội ngũ biên tập viên VnExpress Du Lịch.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Overview Multi-Paragraph Detailed Narrative */}
-          <div className="bg-white border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed font-normal">
+          {/* EDITORIAL NARRATIVE FLOW MATCHING SCREENSHOT */}
+          <div className="space-y-6 text-[#222222]" style={{ font: '400 18px/1.7 Arial, sans-serif' }}>
+            {/* Paragraph 1 (Top text before cover image) */}
             {categoryData.overviewParagraphs && categoryData.overviewParagraphs.length > 0 ? (
-              categoryData.overviewParagraphs.map((para, index) => (
-                <p key={index} className="text-stone-800">
-                  {para}
-                </p>
-              ))
+              <p className="text-[17px] sm:text-[18px] leading-[1.7] text-justify text-[#222222]">
+                {categoryData.overviewParagraphs[0]}
+              </p>
             ) : (
-              <p className="text-stone-800">{categoryData.overviewText}</p>
+              <p className="text-[17px] sm:text-[18px] leading-[1.7] text-justify text-[#222222]">
+                {categoryData.overviewText}
+              </p>
+            )}
+
+            {/* Main Illustration Photo & Caption directly under Paragraph 1 */}
+            {categoryData.overviewCoverImage && (
+              <figure className="my-6">
+                <div className="overflow-hidden bg-stone-100 border border-stone-200/80">
+                  <img
+                    src={categoryData.overviewCoverImage}
+                    alt={categoryData.overviewTitle}
+                    className="w-full h-auto object-cover max-h-[540px]"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption 
+                  className="mt-2.5 text-sm sm:text-[15px] text-[#555555] leading-relaxed font-sans text-left"
+                  style={{ font: '400 15px/1.5 Arial, sans-serif' }}
+                >
+                  {(() => {
+                    const cap = categoryData.overviewCoverCaption || `${categoryData.overviewTitle}. Ảnh: VnExpress`;
+                    if (cap.includes('Ảnh:')) {
+                      const [text, credit] = cap.split('Ảnh:');
+                      return (
+                        <span>
+                          {text.trim()} Ảnh: <span className="italic">{credit.trim()}</span>
+                        </span>
+                      );
+                    }
+                    return cap;
+                  })()}
+                </figcaption>
+              </figure>
+            )}
+
+            {/* Subsequent Paragraphs (Paragraph 2, 3, etc. following cover image) */}
+            {categoryData.overviewParagraphs && categoryData.overviewParagraphs.length > 1 && (
+              <div className="space-y-5">
+                {categoryData.overviewParagraphs.slice(1).map((para, index) => (
+                  <p 
+                    key={index} 
+                    className="text-[17px] sm:text-[18px] leading-[1.7] text-justify text-[#222222]"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
             )}
           </div>
 
-          {/* SECTION: WHY VISIT THIS CATEGORY IN TUY HOA */}
+          {/* SECTION: WHY VISIT THIS CATEGORY IN TUY HOA (EDITORIAL STYLE) */}
           {categoryData.whyVisitPoints && categoryData.whyVisitPoints.length > 0 && (
-            <div className="space-y-4 pt-2">
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-5 h-5 text-red-700 shrink-0" />
-                <h2 className="text-lg sm:text-xl font-bold text-stone-900">
-                  Vì sao nên trải nghiệm {categoryData.title} tại Tuy Hoà?
-                </h2>
-              </div>
+            <div className="pt-6 border-t border-stone-200/80 space-y-8">
+              <h2 
+                className="text-xl sm:text-2xl font-bold text-[#111111] pb-2 border-b border-red-700/80 inline-block"
+                style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+              >
+                Vì sao nên trải nghiệm {categoryData.title} tại Tuy Hoà?
+              </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-8">
                 {categoryData.whyVisitPoints.map((point, idx) => (
-                  <div 
-                    key={idx} 
-                    className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-2 hover:border-red-300 transition"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-red-50 border border-red-100 flex items-center justify-center font-bold text-red-700 text-sm">
-                      {idx + 1}
-                    </div>
-                    <h3 className="font-bold text-stone-900 text-sm sm:text-base">
-                      {point.title}
+                  <div key={idx} className="space-y-4">
+                    <h3 
+                      className="text-lg sm:text-xl font-bold text-[#111111] flex items-center space-x-2"
+                      style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+                    >
+                      <span className="text-red-700">{idx + 1}.</span>
+                      <span>{point.title}</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    
+                    <p 
+                      className="text-[17px] sm:text-[18px] leading-[1.7] text-justify text-[#222222]"
+                      style={{ font: '400 18px/1.7 Arial, sans-serif' }}
+                    >
                       {point.description}
                     </p>
+
+                    {point.image && (
+                      <figure className="my-5">
+                        <div className="w-full overflow-hidden bg-stone-100 border border-stone-200/80">
+                          <img
+                            src={point.image}
+                            alt={point.title}
+                            className="w-full h-auto object-cover max-h-[500px]"
+                            loading="lazy"
+                          />
+                        </div>
+                        {point.imageCaption && (
+                          <figcaption 
+                            className="mt-2.5 text-sm sm:text-[15px] text-[#555555] leading-relaxed font-sans text-left"
+                            style={{ font: '400 15px/1.5 Arial, sans-serif' }}
+                          >
+                            {(() => {
+                              const cap = point.imageCaption;
+                              if (cap.includes('Ảnh:')) {
+                                const [text, credit] = cap.split('Ảnh:');
+                                return (
+                                  <span>
+                                    {text.trim()} Ảnh: <span className="italic">{credit.trim()}</span>
+                                  </span>
+                                );
+                              }
+                              return cap;
+                            })()}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {/* SECTION: AUDIENCE GUIDE (PHÙ HỢP VỚI DU KHÁCH THẾ NÀO?) */}
+          {/* SECTION: AUDIENCE GUIDE (EDITORIAL STYLE) */}
           {categoryData.audienceGuide && categoryData.audienceGuide.length > 0 && (
-            <div className="space-y-4 pt-2">
-              <div className="flex items-center space-x-2">
-                <Users className="w-5 h-5 text-red-700 shrink-0" />
-                <h2 className="text-lg sm:text-xl font-bold text-stone-900">
-                  Phù hợp với từng đối tượng du khách như thế nào?
-                </h2>
-              </div>
+            <div className="pt-6 border-t border-stone-200/80 space-y-8">
+              <h2 
+                className="text-xl sm:text-2xl font-bold text-[#111111] pb-2 border-b border-red-700/80 inline-block"
+                style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+              >
+                Phù hợp với từng đối tượng du khách như thế nào?
+              </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="space-y-8">
                 {categoryData.audienceGuide.map((aud, idx) => (
-                  <div 
-                    key={idx}
-                    className="bg-[#FAF8F3] border border-amber-200/80 rounded-2xl p-5 shadow-xs space-y-3 flex flex-col justify-between"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 text-red-800 font-bold text-sm border-b border-amber-200/60 pb-2">
-                        <Heart className="w-4 h-4 text-red-600 shrink-0 fill-red-100" />
-                        <span>{aud.target}</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        {aud.recommendation}
-                      </p>
+                  <div key={idx} className="space-y-4">
+                    <h3 
+                      className="text-lg sm:text-xl font-bold text-[#111111]"
+                      style={{ fontFamily: "'Merriweather', Georgia, serif" }}
+                    >
+                      Dành cho {aud.target}
+                    </h3>
+
+                    <p 
+                      className="text-[17px] sm:text-[18px] leading-[1.7] text-justify text-[#222222]"
+                      style={{ font: '400 18px/1.7 Arial, sans-serif' }}
+                    >
+                      {aud.recommendation}
+                    </p>
+
+                    <div className="bg-[#F5F3EB] border-l-4 border-red-700 p-4 text-sm sm:text-base text-stone-800">
+                      <span className="font-bold text-red-800">Gợi ý điểm đến tiêu biểu: </span>
+                      <span>{aud.suitableDestinations}</span>
                     </div>
 
-                    <div className="pt-2 text-xs bg-white/80 p-2.5 rounded-lg border border-stone-200/60">
-                      <span className="font-bold text-stone-800">Gợi ý điểm đến: </span>
-                      <span className="text-red-700 font-semibold">{aud.suitableDestinations}</span>
-                    </div>
+                    {aud.image && (
+                      <figure className="my-5">
+                        <div className="w-full overflow-hidden bg-stone-100 border border-stone-200/80">
+                          <img
+                            src={aud.image}
+                            alt={aud.target}
+                            className="w-full h-auto object-cover max-h-[500px]"
+                            loading="lazy"
+                          />
+                        </div>
+                        {aud.imageCaption && (
+                          <figcaption 
+                            className="mt-2.5 text-sm sm:text-[15px] text-[#555555] leading-relaxed font-sans text-left"
+                            style={{ font: '400 15px/1.5 Arial, sans-serif' }}
+                          >
+                            {(() => {
+                              const cap = aud.imageCaption;
+                              if (cap.includes('Ảnh:')) {
+                                const [text, credit] = cap.split('Ảnh:');
+                                return (
+                                  <span>
+                                    {text.trim()} Ảnh: <span className="italic">{credit.trim()}</span>
+                                  </span>
+                                );
+                              }
+                              return cap;
+                            })()}
+                          </figcaption>
+                        )}
+                      </figure>
+                    )}
                   </div>
                 ))}
               </div>
@@ -183,13 +277,6 @@ export const TuyHoaSubCategoryPage: React.FC<TuyHoaSubCategoryPageProps> = ({
                 <span className="absolute top-3 left-3 bg-red-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
                   {item.categoryTag}
                 </span>
-
-                {item.rating && (
-                  <span className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full flex items-center space-x-1">
-                    <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
-                    <span>{item.rating}</span>
-                  </span>
-                )}
               </div>
 
               {/* Item Content */}

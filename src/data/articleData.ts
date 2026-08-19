@@ -225,42 +225,82 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
     },
     regionArticles: [
       {
-        id: 'vungtau-art-1',
-        title: 'Tượng Chúa Kytô Vua Vũng Tàu – Tượng Chúa lớn nhất châu Á thu hút hàng triệu du khách',
+        id: 'tuong-chua-kito-vua',
+        title: 'Tượng Chúa Kytô Vua: Tượng Chúa lớn nhất châu Á trên đỉnh Núi Nhỏ',
         thumbnail: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80',
         publishTime: '2 giờ trước',
-        category: 'Biểu tượng Vũng Tàu',
-        commentsCount: 42,
+        category: 'Biểu tượng Núi Nhỏ',
+        commentsCount: 53,
         url: '#',
         destinationTag: 'Vũng Tàu'
       },
       {
-        id: 'vungtau-art-2',
-        title: '5 quán bánh khọt giòn rụm tôm nhảy nức tiếng gần xa tại phố biển Vũng Tàu',
-        thumbnail: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80',
-        publishTime: '1 ngày trước',
-        category: 'Ẩm thực Vũng Tàu',
-        commentsCount: 29,
-        url: '#',
-        destinationTag: 'Vũng Tàu'
-      },
-      {
-        id: 'vungtau-art-3',
-        title: 'Ngắm hoàng hôn đỏ rực từ ngọn Hải đăng cổ kính 160 năm tuổi trên đỉnh Núi Nhỏ',
+        id: 'hai-dang-vung-tau',
+        title: 'Hải đăng Vũng Tàu: Tháp hải đăng cổ kính 160 năm tuổi ngắm trọn hoàng hôn',
         thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
-        publishTime: '3 ngày trước',
-        category: 'Check-in',
+        publishTime: '4 giờ trước',
+        category: 'Di tích 160 năm',
         commentsCount: 68,
         url: '#',
         destinationTag: 'Vũng Tàu'
       },
       {
-        id: 'vungtau-art-4',
-        title: 'Kinh nghiệm đi bộ qua con đường đá dưới biển ra đảo Hòn Bà Vũng Tàu khi nước rút',
+        id: 'mui-nghinh-phong',
+        title: 'Mũi Nghinh Phong & Cổng Trời: Tọa độ đón gió bốn mùa tuyệt đẹp',
+        thumbnail: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
+        publishTime: '1 ngày trước',
+        category: 'Check-in Cổng Trời',
+        commentsCount: 47,
+        url: '#',
+        destinationTag: 'Vũng Tàu'
+      },
+      {
+        id: 'bach-dinh',
+        title: 'Bạch Dinh (Villa Blanche): Dinh thự Pháp cổ 120 năm tuổi soi bóng Bãi Trước',
+        thumbnail: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80',
+        publishTime: '2 ngày trước',
+        category: 'Kiến trúc Pháp cổ',
+        commentsCount: 38,
+        url: '#',
+        destinationTag: 'Vũng Tàu'
+      },
+      {
+        id: 'hon-ba-vung-tau',
+        title: 'Đảo Hòn Bà: Ngôi miếu cổ và con đường rẽ biển độc nhất vô nhị',
+        thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+        publishTime: '3 ngày trước',
+        category: 'Con đường rẽ biển',
+        commentsCount: 29,
+        url: '#',
+        destinationTag: 'Vũng Tàu'
+      },
+      {
+        id: 'ho-may-park',
+        title: 'Khu du lịch Hồ Mây Park: Tổ hợp cáp treo vượt biển và giải trí trên đỉnh núi',
+        thumbnail: 'https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=600&q=80',
+        publishTime: '4 ngày trước',
+        category: 'Cáp treo & Giải trí',
+        commentsCount: 42,
+        url: '#',
+        destinationTag: 'Vũng Tàu'
+      },
+      {
+        id: 'doi-con-heo',
+        title: 'Đồi Con Heo: Điểm ngắm bình minh và toàn cảnh Bãi Sau hoang sơ tuyệt đẹp',
         thumbnail: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
         publishTime: '5 ngày trước',
-        category: 'Cẩm nang',
-        commentsCount: 15,
+        category: 'View trọn Bãi Sau',
+        commentsCount: 35,
+        url: '#',
+        destinationTag: 'Vũng Tàu'
+      },
+      {
+        id: 'thich-ca-phat-dai',
+        title: 'Thích Ca Phật Đài: Quần thể kiến trúc Phật giáo tôn nghiêm trên sườn Núi Lớn',
+        thumbnail: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80',
+        publishTime: '6 ngày trước',
+        category: 'Di tích Phật giáo',
+        commentsCount: 31,
         url: '#',
         destinationTag: 'Vũng Tàu'
       }

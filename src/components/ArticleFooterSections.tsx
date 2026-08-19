@@ -324,10 +324,10 @@ export const ArticleFooterSections: React.FC<ArticleFooterSectionsProps> = ({
         id="recommendations" 
         className="bg-stone-100/70 border border-stone-200 rounded-3xl p-5 sm:p-7 my-10 shadow-xs"
       >
-        {/* BLOCK 1: DU LỊCH VŨNG TÀU */}
+        {/* BLOCK 1: CÁC ĐỊA ĐIỂM VŨNG TÀU */}
         {renderArticlesGrid(
           article.autoRecommendations.regionArticles,
-          `Du lịch ${article.destination.region.name}`,
+          'Các địa điểm Vũng Tàu',
           'Xem thêm',
           'bg-red-700',
           () => onNavigateToNews && onNavigateToNews('vung-tau')

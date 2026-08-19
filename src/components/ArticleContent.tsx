@@ -32,7 +32,10 @@ export const ArticleContent: React.FC<ArticleContentProps> = ({
       <div className="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-bold uppercase tracking-wider text-red-700 bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200">
-            {article.destination.subCategory.name} • {article.destination.region.name}
+            {article.destination.subCategory.name}
+            {article.destination.region?.name && article.destination.region?.name !== article.destination.province?.name
+              ? ` • ${article.destination.region.name}`
+              : ` • ${article.destination.province.name}`}
           </span>
           <span className="text-xs text-stone-400">•</span>
           <span className="text-xs font-semibold text-stone-500">{article.publishDate}</span>

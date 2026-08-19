@@ -41,16 +41,115 @@ export interface SubCategoryData {
   items: SubCategoryItem[];
 }
 
+export const TP_HCM_FAMOUS_DESTINATIONS_8: SubCategoryItem[] = [
+  {
+    id: 'dinh-doc-lap',
+    title: 'Dinh Độc Lập',
+    image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
+    summary: 'Di tích lịch sử quốc gia đặc biệt giữa trung tâm TP HCM, công trình kiến trúc biểu tượng kết hợp triết lý phương Đông và hiện đại.',
+    categoryTag: 'Di tích Lịch sử',
+    readTime: '5 phút đọc',
+    rating: 4.9,
+    location: '135 Nam Kỳ Khởi Nghĩa, Quận 1',
+    price: '40.000 - 65.000 VNĐ / vé',
+    highlights: ['Khám phá tầng hầm chỉ huy', 'Khuôn viên rợp bóng cây cổ thụ', 'Phòng khánh tiết và phòng trình quốc thư']
+  },
+  {
+    id: 'saigon-waterbus',
+    title: 'Saigon Waterbus',
+    image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
+    summary: 'Tuyến buýt đường sông lướt sóng ngắm toàn cảnh các tòa nhà chọc trời và cầu Ba Son lộng lẫy từ sông Sài Gòn.',
+    categoryTag: 'Trải nghiệm sông nước',
+    readTime: '4 phút đọc',
+    rating: 4.8,
+    location: 'Ga tàu thủy Bạch Đằng, Quận 1',
+    price: '15.000 VNĐ / lượt',
+    highlights: ['Ngắm Landmark 81 từ sông', 'Gió mát trong lành', 'Ga tàu thủy check-in hiện đại']
+  },
+  {
+    id: 'landmark-81-skyview',
+    title: 'Landmark 81 SkyView',
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
+    summary: 'Đài quan sát ở độ cao gần 400m cho tầm nhìn 360 độ ôm trọn toàn cảnh thành phố với cầu kính SkyTouch độc đáo.',
+    categoryTag: 'Check-in Hiện đại',
+    readTime: '4 phút đọc',
+    rating: 4.9,
+    location: '720A Điện Biên Phủ, Quận Bình Thạnh',
+    price: '300.000 - 500.000 VNĐ / vé',
+    highlights: ['Cầu kính SkyTouch mạo hiểm', 'Tầm nhìn 360 độ từ độ cao 400m', 'Khu game thực tế ảo VR']
+  },
+  {
+    id: 'dia-dao-cu-chi',
+    title: 'Địa đạo Củ Chi',
+    image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
+    summary: 'Mê cung ngầm huyền thoại dài hơn 250km được đào hoàn toàn thủ công, kỳ tích quân sự được vinh danh toàn cầu.',
+    categoryTag: 'Di tích Lịch sử',
+    readTime: '5 phút đọc',
+    rating: 4.8,
+    location: 'Xã Phú Hiệp, Huyện Củ Chi',
+    price: '70.000 VNĐ / vé',
+    highlights: ['Chui hầm địa đạo thực tế', 'Thưởng thức khoai mì chấm muối mè', 'Bắn súng thể thao quốc phòng']
+  },
+  {
+    id: 'vung-tau',
+    title: 'Vũng Tàu',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+    summary: 'Thành phố biển kề cận TP HCM chỉ 2 giờ di chuyển bằng tàu cao tốc hay ô tô, nổi danh với Tượng Chúa Kytô, Hải đăng và Bãi Sau.',
+    categoryTag: 'Điểm đến liên kết',
+    readTime: '5 phút đọc',
+    rating: 4.9,
+    location: 'Bến Bạch Đằng / Cao tốc Long Thành',
+    price: 'Tàu cao tốc từ 320.000 VNĐ',
+    highlights: ['Tượng Chúa Kytô Vua 32m', 'Ngọn Hải đăng 160 năm tuổi', 'Bánh khọt & hải sản tươi sống']
+  },
+  {
+    id: 'buu-dien-trung-tam-va-nha-tho-duc-ba',
+    title: 'Bưu điện Trung tâm & Nhà thờ Đức Bà',
+    image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
+    summary: 'Cụm công trình kiến trúc Pháp cổ điển hơn 130 năm tuổi tọa lạc tại Công xã Paris, trái tim văn hóa di sản của Sài Gòn.',
+    categoryTag: 'Kiến trúc Di sản',
+    readTime: '4 phút đọc',
+    rating: 4.8,
+    location: 'Số 2 Công xã Paris, Quận 1',
+    price: 'Miễn phí tham quan',
+    highlights: ['Mái vòm vòm cong Gothic tuyệt mỹ', 'Hộp thư và buồng điện thoại cổ', 'Quảng trường rợp bóng cây']
+  },
+  {
+    id: 'pho-di-bo-nguyen-hue-ben-bach-dang',
+    title: 'Phố đi bộ Nguyễn Huệ & Bến Bạch Đằng',
+    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+    summary: 'Trục đại lộ đi bộ hiện đại bậc nhất dẫn thẳng ra công viên bờ sông Bạch Đằng, tâm điểm âm nhạc và nghệ thuật đường phố.',
+    categoryTag: 'Không gian Công cộng',
+    readTime: '4 phút đọc',
+    rating: 4.8,
+    location: 'Đường Nguyễn Huệ & Tôn Đức Thắng, Quận 1',
+    price: 'Miễn phí',
+    highlights: ['Phun nước nghệ thuật rực rỡ', 'View công viên bến tàu Bạch Đằng', 'Chung cư cà phê 42 Nguyễn Huệ']
+  },
+  {
+    id: 'cho-ben-thanh-va-bao-tang-my-thuat',
+    title: 'Chợ Bến Thành & Bảo tàng Mỹ thuật',
+    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+    summary: 'Biểu tượng giao thương sầm uất với tháp đồng hồ 4 mặt cổ kính cùng tòa dinh thự bảo tàng mang phong cách Art Deco quý phái.',
+    categoryTag: 'Văn hóa & Nghệ thuật',
+    readTime: '4 phút đọc',
+    rating: 4.7,
+    location: 'Đường Lê Lợi & Phó Đức Chính, Quận 1',
+    price: '30.000 VNĐ / vé bảo tàng',
+    highlights: ['Tháp đồng hồ Chợ Bến Thành', 'Kiến trúc Art Deco tráng lệ', 'Bộ sưu tập hội họa & điêu khắc quý']
+  }
+];
+
 export const TP_HCM_SUB_CATEGORIES: Record<string, SubCategoryData> = {
   'vui-choi': {
     id: 'vui-choi',
     slug: 'vui-choi',
     title: 'Vui chơi tại TP HCM',
     overviewTitle: 'Tổng quan Điểm Vui chơi, Giải trí & Di tích Lịch sử TP HCM',
-    overviewText: 'TP HCM (Sài Gòn) là trung tâm giải trí và văn hóa sôi động bậc nhất Việt Nam, nơi hội tụ từ các di tích lịch sử trăm năm như Dinh Độc Lập, Bưu điện Trung tâm đến các biểu tượng kiến trúc hiện đại chọc trời như Landmark 81 và buýt đường sông Saigon Waterbus.',
+    overviewText: 'TP HCM (Sài Gòn) là trung tâm giải trí và văn hóa sôi động bậc nhất Việt Nam, nơi hội tụ từ các di tích lịch sử trăm năm như Dinh Độc Lập, Bưu điện Trung tâm đến các biểu tượng kiến trúc hiện đại chọc trời như Landmark 81, buýt đường sông Saigon Waterbus và hành trình kết nối biển Vũng Tàu.',
     overviewParagraphs: [
       'Được mệnh danh là "thành phố không ngủ", TP HCM luôn tràn đầy sức sống từ sáng sớm tinh mơ đến đêm khuya với vô vàn hoạt động vui chơi, tham quan và thưởng thức nghệ thuật.',
-      'Du khách có thể khám phá lịch sử hào hùng tại Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Địa đạo Củ Chi; chiêm ngưỡng kiến trúc Gothic cổ kính của Nhà thờ Đức Bà, Bưu điện Trung tâm; hay trải nghiệm nhịp sống trẻ trung tại Phố đi bộ Nguyễn Huệ, Landmark 81 SkyView và tuyến buýt sông Waterbus.'
+      'Du khách có thể khám phá lịch sử hào hùng tại Dinh Độc Lập, Bảo tàng Chứng tích Chiến tranh, Địa đạo Củ Chi; chiêm ngưỡng kiến trúc Gothic cổ kính của Nhà thờ Đức Bà, Bưu điện Trung tâm; trải nghiệm nhịp sống trẻ trung tại Phố đi bộ Nguyễn Huệ, Landmark 81 SkyView; hay dễ dàng làm chuyến du ngoạn biển Vũng Tàu chỉ cách 2 giờ di chuyển.'
     ],
     whyVisitPoints: [
       {
@@ -60,62 +159,13 @@ export const TP_HCM_SUB_CATEGORIES: Record<string, SubCategoryData> = {
         imageCaption: 'Dinh Độc Lập - Di tích lịch sử quốc gia đặc biệt giữa trung tâm TP HCM.'
       },
       {
-        title: 'Trải nghiệm Đô thị Hiện đại & Sông nước Sài Gòn',
-        description: 'Tận hưởng tầm nhìn 360 độ từ đỉnh tháp Landmark 81 hay thả mình trên chuyến tàu Saigon Waterbus lướt sóng ngắm hoàng hôn rực rỡ.',
+        title: 'Trải nghiệm Đô thị Hiện đại & Kết nối Biển Vũng Tàu',
+        description: 'Tận hưởng tầm nhìn 360 độ từ đỉnh tháp Landmark 81, thả mình trên buýt sông Saigon Waterbus hay vi vu tàu cao tốc 2 giờ đến bãi biển Vũng Tàu.',
         image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
         imageCaption: 'Hoàng hôn buông xuống trên dòng sông Sài Gòn nhìn về phía trung tâm hoa lệ.'
       }
     ],
-    items: [
-      {
-        id: 'dinh-doc-lap',
-        title: 'Dinh Độc Lập – Di tích lịch sử quốc gia đặc biệt',
-        image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
-        summary: 'Kiến trúc biểu tượng kết hợp triết lý phương Đông và hiện đại, nơi lưu giữ những hiện vật lịch sử quý giá của ngày thống nhất non sông.',
-        categoryTag: 'Di tích Lịch sử',
-        readTime: '5 phút đọc',
-        rating: 4.9,
-        location: '135 Nam Kỳ Khởi Nghĩa, Quận 1',
-        price: '40.000 - 65.000 VNĐ / vé',
-        highlights: ['Khám phá tầng hầm chỉ huy', 'Khuôn viên rợp bóng cây cổ thụ', 'Phòng khánh tiết và phòng trình quốc thư']
-      },
-      {
-        id: 'saigon-waterbus',
-        title: 'Saigon Waterbus – Buýt đường sông ngắm Sài Gòn',
-        image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80',
-        summary: 'Trải nghiệm ngắm toàn cảnh các tòa nhà chọc trời và cầu Ba Son lộng lẫy từ mặt nước sông Sài Gòn với giá vé siêu tiết kiệm.',
-        categoryTag: 'Trải nghiệm sông nước',
-        readTime: '4 phút đọc',
-        rating: 4.8,
-        location: 'Ga tàu thủy Bạch Đằng, Quận 1',
-        price: '15.000 VNĐ / lượt',
-        highlights: ['Ngắm Landmark 81 từ sông', 'Gió mát trong lành', 'Ga tàu thủy check-in hiện đại']
-      },
-      {
-        id: 'landmark-81-skyview',
-        title: 'Landmark 81 SkyView – Đài quan sát cao nhất Việt Nam',
-        image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80',
-        summary: 'Đài quan sát ở tầng 79 - 81 đưa du khách chạm tay vào mây trời với cầu kính SkyTouch và kính viễn vọng quan sát toàn thành phố.',
-        categoryTag: 'Check-in Hiện đại',
-        readTime: '4 phút đọc',
-        rating: 4.9,
-        location: '720A Điện Biên Phủ, Quận Bình Thạnh',
-        price: '300.000 - 500.000 VNĐ / vé',
-        highlights: ['Cầu kính SkyTouch mạo hiểm', 'Tầm nhìn 360 độ từ độ cao 400m', 'Khu game thực tế ảo VR']
-      },
-      {
-        id: 'dia-dao-cu-chi',
-        title: 'Địa đạo Củ Chi – Mê cung ngầm huyền thoại',
-        image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
-        summary: 'Hệ thống công sự ngầm dài hơn 250km được đào thủ công, kỳ tích lịch sử được thế giới khâm phục và bình chọn là điểm đến hàng đầu Đông Nam Á.',
-        categoryTag: 'Di tích Lịch sử',
-        readTime: '5 phút đọc',
-        rating: 4.8,
-        location: 'Xã Phú Hiệp, Huyện Củ Chi',
-        price: '70.000 VNĐ / vé',
-        highlights: ['Chui hầm địa đạo thực tế', 'Thưởng thức khoai mì chấm muối mè', 'Bắn súng thể thao quốc phòng']
-      }
-    ]
+    items: TP_HCM_FAMOUS_DESTINATIONS_8
   },
   'luu-tru': {
     id: 'luu-tru',

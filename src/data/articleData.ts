@@ -36,7 +36,7 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
   authorRole: 'Phóng viên VnExpress Du Lịch',
   destination: {
     province: { name: 'TP HCM', slug: 'tp-hcm' },
-    region: { name: 'Vũng Tàu', slug: 'vung-tau' },
+    region: { name: 'TP HCM', slug: 'tp-hcm' },
     subCategory: { name: 'Vui chơi', slug: 'vui-choi' }
   },
   tags: [

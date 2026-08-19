@@ -41,6 +41,105 @@ export interface SubCategoryData {
   items: SubCategoryItem[];
 }
 
+export const VUNG_TAU_FAMOUS_DESTINATIONS_8: SubCategoryItem[] = [
+  {
+    id: 'tuong-chua-kito-vua',
+    title: 'Tượng Chúa Kytô Vua',
+    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+    summary: 'Tượng Chúa lớn nhất châu Á với 811 bậc thang leo núi và 133 bậc thang xoắn ốc bên trong thân tượng lên tới 2 cánh tay vươn ra biển.',
+    categoryTag: 'Biểu tượng',
+    readTime: '5 phút đọc',
+    rating: 4.9,
+    location: 'Đỉnh Núi Nhỏ, TP Vũng Tàu',
+    price: 'Miễn phí vé vào cửa',
+    highlights: ['Tầm nhìn 360 độ ngắm biển', 'Biểu tượng du lịch Vũng Tàu', '811 bậc thang leo núi rèn sức khỏe']
+  },
+  {
+    id: 'hai-dang-vung-tau',
+    title: 'Hải đăng Vũng Tàu',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+    summary: 'Tháp hải đăng trắng muốt cổ kính 160 năm tuổi với cung đường rợp bóng hoa giấy và hoa sứ, điểm ngắm hoàng hôn biển lãng mạn nhất.',
+    categoryTag: 'Di tích cổ',
+    readTime: '4 phút đọc',
+    rating: 4.8,
+    location: 'Đỉnh Núi Nhỏ, Phường 2',
+    price: 'Miễn phí tham quan',
+    highlights: ['Cung đường hoa giấy sống ảo', 'Ngắm hoàng hôn lãng mạn', 'Thưởng thức sữa chua & trứng lòng đào Cô Tiên']
+  },
+  {
+    id: 'mui-nghinh-phong',
+    title: 'Mũi Nghinh Phong & Cổng Trời',
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+    summary: 'Mũi đất vươn dài đón gió bốn mùa, một bên là Bãi Vọng Nguyệt, một bên là Bãi Hương Phong cùng chiếc Cổng Trời check-in nổi tiếng.',
+    categoryTag: 'Check-in biển',
+    readTime: '4 phút đọc',
+    rating: 4.7,
+    location: 'Số 1 đường Hạ Long, Phường 2',
+    price: 'Miễn phí',
+    highlights: ['Cổng Trời nhìn ra biển', 'Gió biển lộng mát quanh năm', 'Điểm chụp ảnh cưới & sống ảo']
+  },
+  {
+    id: 'bach-dinh',
+    title: 'Bạch Dinh (Villa Blanche)',
+    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+    summary: 'Tòa dinh thự sơn trắng thanh lịch giữa rừng hoa sứ cổ thụ sườn Núi Lớn, lưu giữ 19 khẩu thần công cổ và gốm sứ thời Khang Hy.',
+    categoryTag: 'Lịch sử văn hóa',
+    readTime: '4 phút đọc',
+    rating: 4.6,
+    location: 'Số 4 đường Trần Phú, Phường 1',
+    price: '15.000 VNĐ / vé',
+    highlights: ['Kiến trúc tân cổ điển Pháp', 'Vườn hoa sứ ngát hương', 'Bộ sưu tập súng thần công cổ']
+  },
+  {
+    id: 'hon-ba-vung-tau',
+    title: 'Đảo Hòn Bà',
+    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
+    summary: 'Ngôi miếu cổ linh thiêng giữa biển Bãi Sau với con đường đá rẽ nước độc đáo xuất hiện mỗi khi thủy triều rút xuống.',
+    categoryTag: 'Tâm linh biển',
+    readTime: '4 phút đọc',
+    rating: 4.7,
+    location: 'Bãi Sau, Phường 2, TP Vũng Tàu',
+    price: 'Miễn phí tham quan',
+    highlights: ['Con đường đi bộ rẽ biển', 'Ngôi miếu cổ thiêng liêng', 'Trải nghiệm canh triều rút']
+  },
+  {
+    id: 'ho-may-park',
+    title: 'Khu du lịch Hồ Mây Park',
+    image: 'https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=800&q=80',
+    summary: 'Tổ hợp vui chơi giải trí phức hợp trên đỉnh Núi Lớn với tuyến cáp treo vượt biển, công viên nước, xe trượt dốc và hồ sinh thái.',
+    categoryTag: 'Giải trí phức hợp',
+    readTime: '5 phút đọc',
+    rating: 4.8,
+    location: 'Số 1A Trần Phú, Phường 1',
+    price: '400.000 VNĐ / vé trọn gói',
+    highlights: ['Cáp treo ngắm toàn cảnh biển', 'Trò chơi mạo hiểm & xe trượt', 'Công viên nước trên núi']
+  },
+  {
+    id: 'doi-con-heo',
+    title: 'Đồi Con Heo',
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+    summary: 'Ngọn đồi đá hoang sơ nhìn bao quát đường bờ biển cong vút của Bãi Sau, góc ngắm bình minh và hoàng hôn lý tưởng.',
+    categoryTag: 'Check-in view cao',
+    readTime: '3 phút đọc',
+    rating: 4.6,
+    location: 'Hẻm 222 Phan Chu Trinh, Phường 2',
+    price: 'Miễn phí',
+    highlights: ['Dải rào chắn sống ảo độc lạ', 'View ôm trọn cung đường Bãi Sau', 'Gió biển mát rượi']
+  },
+  {
+    id: 'thich-ca-phat-dai',
+    title: 'Thích Ca Phật Đài',
+    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+    summary: 'Quần thể kiến trúc Phật giáo uy nghiêm trải rộng 28 hecta sườn Núi Lớn, tái hiện cuộc đời Đức Phật Thích Ca.',
+    categoryTag: 'Di tích tôn giáo',
+    readTime: '4 phút đọc',
+    rating: 4.8,
+    location: 'Số 608 đường Trần Phú, Phường 5',
+    price: 'Miễn phí',
+    highlights: ['Tượng Phật Thích Ca cao 10m', 'Không gian thanh tịnh sườn núi', 'Di tích lịch sử văn hóa cấp Quốc gia']
+  }
+];
+
 export const VUNG_TAU_SUB_CATEGORIES: Record<string, SubCategoryData> = {
   'vui-choi': {
     id: 'vui-choi',
@@ -67,56 +166,7 @@ export const VUNG_TAU_SUB_CATEGORIES: Record<string, SubCategoryData> = {
         imageCaption: 'Mũi Nghinh Phong lộng gió quanh năm với chiếc Cổng Trời nhìn thẳng ra đại dương.'
       }
     ],
-    items: [
-      {
-        id: 'tuong-chua-kito-vua',
-        title: 'Tượng Chúa Kytô Vua – Biểu tượng đỉnh cao Núi Nhỏ',
-        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tượng Chúa lớn nhất châu Á với 811 bậc thang leo núi và 133 bậc thang xoắn ốc bên trong thân tượng lên tới 2 cánh tay vươn ra biển.',
-        categoryTag: 'Biểu tượng',
-        readTime: '5 phút đọc',
-        rating: 4.9,
-        location: 'Đỉnh Núi Nhỏ, TP Vũng Tàu',
-        price: 'Miễn phí vé vào cửa',
-        highlights: ['Tầm nhìn 360 độ ngắm biển', 'Biểu tượng du lịch Vũng Tàu', '811 bậc thang leo núi rèn sức khỏe']
-      },
-      {
-        id: 'hai-dang-vung-tau',
-        title: 'Hải đăng Vũng Tàu – Ngọn hải đăng cổ 160 năm tuổi',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tháp hải đăng trắng muốt cổ kính với cung đường đèo rợp bóng hoa giấy và hoa sứ, điểm ngắm hoàng hôn tuyệt mỹ nhất phố biển.',
-        categoryTag: 'Di tích cổ',
-        readTime: '4 phút đọc',
-        rating: 4.8,
-        location: 'Đỉnh Núi Nhỏ, Phường 2',
-        price: 'Miễn phí tham quan',
-        highlights: ['Cung đường hoa giấy sống ảo', 'Ngắm hoàng hôn lãng mạn', 'Thưởng thức sữa chua & trứng lòng đào Cô Tiên']
-      },
-      {
-        id: 'mui-nghinh-phong',
-        title: 'Mũi Nghinh Phong & Cổng Trời Vũng Tàu',
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-        summary: 'Mũi đất vươn dài đón gió bốn mùa, một bên là Bãi Vọng Nguyệt, một bên là Bãi Hương Phong cùng chiếc Cổng Trời check-in nổi tiếng.',
-        categoryTag: 'Check-in biển',
-        readTime: '4 phút đọc',
-        rating: 4.7,
-        location: 'Số 1 đường Hạ Long, Phường 2',
-        price: 'Miễn phí',
-        highlights: ['Cổng Trời nhìn ra biển', 'Gió biển lộng mát quanh năm', 'Điểm chụp ảnh cưới & sống ảo']
-      },
-      {
-        id: 'bach-dinh',
-        title: 'Bạch Dinh (Villa Blanche) – Biệt thự kiến trúc Pháp cổ',
-        image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
-        summary: 'Tòa dinh thự sơn trắng thanh lịch giữa rừng hoa sứ cổ thụ sườn Núi Lớn, lưu giữ 19 khẩu thần công cổ và gốm sứ thời Khang Hy.',
-        categoryTag: 'Lịch sử văn hóa',
-        readTime: '4 phút đọc',
-        rating: 4.6,
-        location: 'Số 4 đường Trần Phú, Phường 1',
-        price: '15.000 VNĐ / vé',
-        highlights: ['Kiến trúc tân cổ điển Pháp', 'Vườn hoa sứ ngát hương', 'Bộ sưu tập súng thần công cổ']
-      }
-    ]
+    items: VUNG_TAU_FAMOUS_DESTINATIONS_8
   },
   'luu-tru': {
     id: 'luu-tru',
@@ -138,57 +188,105 @@ export const VUNG_TAU_SUB_CATEGORIES: Record<string, SubCategoryData> = {
         readTime: '4 phút đọc',
         rating: 4.9,
         location: '159 Thùy Vân, Phường Thắng Tam',
-        price: 'Từ 2.500.000 VNĐ/đêm',
-        highlights: ['Kiến trúc Hoàng gia sang trọng', 'Beach Club riêng tư', 'Bữa sáng buffet thượng hạng']
+        price: 'Từ 2.200.000 VNĐ / đêm',
+        highlights: ['Bãi biển riêng tư Bãi Sau', 'Kiến trúc phong cách lâu đài Anh', 'Beach Club sôi động']
       },
       {
-        id: 'marina-bay-vung-tau-resort',
-        title: 'Marina Bay Vung Tau Resort & Spa – Thiên đường ngắm hoàng hôn Bãi Dâu',
-        image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
-        summary: 'Khu nghỉ dưỡng 5 sao sang trọng nép mình bên bờ biển Trần Phú yên bình, sở hữu hồ bơi vô cực nước mặn nhìn thẳng ra biển cả bao la.',
-        categoryTag: 'Resort nghỉ dưỡng',
+        id: 'pullman-vung-tau',
+        title: 'Pullman Vũng Tàu – Khách sạn quốc tế 5 sao hiện đại',
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+        summary: 'Khách sạn thương hiệu Accor cao cấp với kiến trúc mái vòm độc đáo, trung tâm hội nghị quốc tế và nhà hàng ẩm thực đa phong cách.',
+        categoryTag: 'Khách sạn 5 sao',
         readTime: '4 phút đọc',
         rating: 4.8,
+        location: '15 Thi Sách, Phường Thắng Tam',
+        price: 'Từ 1.800.000 VNĐ / đêm',
+        highlights: ['Kiến trúc mái vòm sang trọng', 'Hồ bơi ngoài trời rộng lớn', 'Tiêu chuẩn quốc tế Accor']
+      },
+      {
+        id: 'marina-bay-vung-tau-resort-spa',
+        title: 'Marina Bay Vung Tau Resort & Spa – Thiên đường ngắm hoàng hôn',
+        image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
+        summary: 'Khu nghỉ dưỡng 5 sao nằm biệt lập bên bờ biển Bãi Dâu với 100% phòng nghỉ hướng biển và 2 hồ bơi vô cực ngắm hoàng hôn lộng lẫy.',
+        categoryTag: 'Resort biển',
+        readTime: '5 phút đọc',
+        rating: 4.9,
         location: '115 Trần Phú, Phường 5',
-        price: 'Từ 2.200.000 VNĐ/đêm',
-        highlights: ['Hồ bơi vô cực ngắm hoàng hôn', 'Không gian yên tĩnh biệt lập', 'Dịch vụ spa cao cấp']
+        price: 'Từ 2.500.000 VNĐ / đêm',
+        highlights: ['Hồ bơi vô cực ngắm hoàng hôn', 'Không gian riêng tư yên tĩnh', 'Spa trị liệu cao cấp']
+      },
+      {
+        id: 'ibis-styles-vung-tau',
+        title: 'ibis Styles Vũng Tàu – Khách sạn trẻ trung view biển Bãi Sau',
+        image: 'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
+        summary: 'Khách sạn sắc màu rực rỡ mang phong cách Pop Art tươi mới ngay mặt tiền đường Thùy Vân, sở hữu rooftop bar và hồ bơi vô cực tầng cao.',
+        categoryTag: 'Boutique Hotel',
+        readTime: '3 phút đọc',
+        rating: 4.7,
+        location: '117 Thùy Vân, Phường Thắng Tam',
+        price: 'Từ 1.200.000 VNĐ / đêm',
+        highlights: ['Hồ bơi vô cực rooftop', 'Sát bãi tắm Bãi Sau', 'Thiết kế trẻ trung sống ảo']
       }
     ]
   },
   'am-thuc': {
     id: 'am-thuc',
     slug: 'am-thuc',
-    title: 'Ẩm thực Vũng Tàu',
-    overviewTitle: 'Thiên đường Ẩm thực Hải sản & Món ngon Đặc sản Phố biển Vũng Tàu',
-    overviewText: 'Ẩm thực Vũng Tàu nổi danh với nguồn hải sản tươi ngon bậc nhất vừa đánh bắt trong ngày cùng các món ăn đường phố đậm đà khó quên như bánh khọt tôm tít, lẩu cá đuối măng chua, bánh bông lan trứng muối và gỏi cá mai.',
+    title: 'Ẩm thực tại Vũng Tàu',
+    overviewTitle: 'Bản đồ Ẩm thực, Hải sản Tươi sống & Đặc sản Phố biển Vũng Tàu',
+    overviewText: 'Thiên đường ẩm thực biển trứ danh với hải sản tươi ngon đậm đà, bánh khọt giòn rụm bọc tôm nhảy, lẩu cá đuối nấu măng chua cay nồng và bánh bông lan trứng muối thơm nức mũi.',
     overviewParagraphs: [
-      'Đến Vũng Tàu mà chưa thưởng thức đĩa bánh khọt giòn rụm nóng hổi hay nồi lẩu cá đuối sôi sùng sục thì xem như chưa trọn vẹn chuyến đi.',
-      'Các khu chợ đêm hải sản và nhà hàng bè nổi ven biển mang đến trải nghiệm thưởng thức hải sản sống được chế biến tại chỗ với hương vị tươi ngọt tự nhiên.'
+      'Ẩm thực Vũng Tàu là sự hòa quyện tuyệt vời giữa nguồn thủy hải sản dồi dào của biển Đông và bí quyết chế biến dân dã đặc trưng của người dân miền biển.',
+      'Từ những quán ốc đêm tấp nập tại chợ Xóm Lưới, bánh khọt vàng ươm trên đường Hoàng Hoa Thám đến các nhà hàng hải sản ven biển đường Trần Phú, du khách sẽ không bao giờ thất vọng trước hương vị tươi ngon khó quên.'
     ],
     items: [
       {
-        id: 'banh-khot-goc-vu-sua',
-        title: 'Bánh khọt Gốc Vú Sữa – Quán bánh khọt lâu đời nhất Vũng Tàu',
+        id: 'banh-khot-goc-vu-sua-vung-tau',
+        title: 'Bánh khọt Vũng Tàu – Vỏ giòn rụm, nhân tôm biển tươi ngọt',
         image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
-        summary: 'Bánh đổ trên khuôn đất nung truyền thống với lớp vỏ ngoài vàng rụm, tôm biển tươi ngọt ăn cùng đu đủ bào chua ngọt và rau sống xanh mướt.',
-        categoryTag: 'Đặc sản trứ danh',
+        summary: 'Món ăn biểu tượng với lớp vỏ chiên vàng giòn rụm, bên trên đặt tôm tươi ngọt thịt rắc mỡ hành và bột tôm chấy, ăn kèm rau sống và nước mắm chua ngọt.',
+        categoryTag: 'Món ăn biểu tượng',
         readTime: '3 phút đọc',
-        rating: 4.8,
-        location: '14 Nguyễn Trường Tộ, Phường 2',
-        price: '60.000 - 80.000 VNĐ / phần',
-        highlights: ['Đổ bánh trên khuôn lò than', 'Tôm biển tươi giòn ngọt', 'Nước mắm pha gia truyền']
+        rating: 4.9,
+        location: 'Đường Hoàng Hoa Thám / Trần Đồng',
+        price: '60.000 – 80.000 VNĐ / đĩa',
+        highlights: ['Bánh chiên tại chỗ nóng hổi', 'Tôm biển tươi giòn', 'Rau sống ăn kèm tươi non dồi dào']
       },
       {
-        id: 'lau-ca-duoi-truong-cong-dinh',
-        title: 'Lẩu cá đuối Trương Công Định – Món lẩu trứ danh sưởi ấm đêm biển',
-        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
-        summary: 'Thịt cá đuối săn chắc, sụn giòn sần sật ninh trong nước dùng măng chua đậm đà ngọt thanh ăn kèm bún tươi và rau muống giòn.',
-        categoryTag: 'Lẩu hải sản',
-        readTime: '3 phút đọc',
+        id: 'lau-ca-duoi-vung-tau',
+        title: 'Lẩu cá đuối lá giang & măng chua cay nồng',
+        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+        summary: 'Thịt cá đuối tươi mềm ngọt sần sật sụn cá nấu cùng lá giang hoặc măng chua cay nồng nàn, ăn kèm bún tươi và rau muống giòn rụm.',
+        categoryTag: 'Hải sản đặc sản',
+        readTime: '4 phút đọc',
+        rating: 4.8,
+        location: 'Khu Trương Công Định / Hoàng Hoa Thám',
+        price: '180.000 – 250.000 VNĐ / nồi',
+        highlights: ['Cá đuối tươi giòn sụn', 'Nước dùng chua thanh đậm đà', 'Bữa tối ấm cúng cùng bạn bè']
+      },
+      {
+        id: 'hai-san-cho-xom-luoi',
+        title: 'Hải sản tươi sống Chợ Xóm Lưới – Chế biến thưởng thức tại chỗ',
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        summary: 'Khu chợ hải sản nhộn nhịp nơi ghe tàu cập bến mỗi chiều: ghẹ xanh, tôm tích, mực trứng, ốc hương tươi rói hấp nướng mỡ hành ngay trước mắt du khách.',
+        categoryTag: 'Chợ đêm hải sản',
+        readTime: '4 phút đọc',
         rating: 4.7,
-        location: '40 Trương Công Định, Phường 3',
-        price: '180.000 - 250.000 VNĐ / nồi',
-        highlights: ['Cá đuối tươi giòn sụn', 'Nước lẩu chua ngọt cay nồng', 'Không gian quán ăn gia đình']
+        location: 'Góc đường Nguyễn Công Trứ - Phan Bội Châu',
+        price: '100.000 – 350.000 VNĐ / món',
+        highlights: ['Tự tay chọn hải sản sống', 'Phí chế biến bình dân từ 20k', 'Không khí tấp nập sôi động']
+      },
+      {
+        id: 'banh-bong-lan-trung-muoi-goc-cot-dien',
+        title: 'Bánh bông lan trứng muối chà bông – Quà tặng ngọt ngào phố biển',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
+        summary: 'Bánh bông lan nướng lò than mềm xốp thơm lừng mùi bơ sữa kết hợp trứng muối bùi béo ngậy và phô mai kéo sợi thơm phức.',
+        categoryTag: 'Quà biếu đặc sản',
+        readTime: '3 phút đọc',
+        rating: 4.9,
+        location: 'Số 17B Nguyễn Tri Phương, Phường 7',
+        price: '30.000 – 50.000 VNĐ / hộp',
+        highlights: ['Nướng than truyền thống', 'Vị ngọt dịu quyện mằn mặn', 'Đóng hộp đẹp mắt làm quà']
       }
     ]
   }

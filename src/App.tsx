@@ -11,7 +11,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { PRIMARY_ARTICLE_DATA } from './data/articleData';
 import { VUNG_TAU_SUB_CATEGORIES } from './data/vungTauCategoriesData';
 import { TP_HCM_SUB_CATEGORIES } from './data/tpHcmCategoriesData';
-import { VUNG_TAU_SPOTS_ARTICLES } from './data/destinationArticles';
+import { VUNG_TAU_SPOTS_ARTICLES, TP_HCM_SPOTS_ARTICLES } from './data/destinationArticles';
 import { createTpHcmArticleData, TpHcmNewsItem, TP_HCM_NEWS_LIST } from './data/tpHcmNewsData';
 import { createVungTauArticleData, VungTauNewsItem, VUNG_TAU_NEWS_LIST } from './data/vungTauNewsData';
 import { CommentItem } from './types';
@@ -86,35 +86,84 @@ export default function App() {
 
   // Open specific spot article with full article layout
   const handleSelectSpotArticle = (spotId: string) => {
-    if (spotId === 'vung-tau') {
+    if (spotId === 'vung-tau' || spotId === 'du-lich-vung-tau') {
       updateSimulatedUrl('vung-tau-guide', '', 'vung-tau');
       return;
     }
-    if (spotId === 'tp-hcm') {
+    if (spotId === 'tp-hcm' || spotId === 'du-lich-tp-hcm') {
       updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm');
       return;
     }
+
+    // 1. Check in TP HCM spots articles
+    if (TP_HCM_SPOTS_ARTICLES[spotId]) {
+      const target = TP_HCM_SPOTS_ARTICLES[spotId];
+      setArticle(target);
+      setCurrentView('article');
+      setActiveTab('');
+      setActiveLocation('tp-hcm');
+      if (window.history && window.history.pushState) {
+        window.history.pushState({}, '', `/bai-viet/${target.id}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 2. Check in TP HCM news
     const tpHcmNews = TP_HCM_NEWS_LIST.find((n) => n.id === spotId);
     if (tpHcmNews) {
       handleSelectTpHcmNews(tpHcmNews);
       return;
     }
+
+    // 3. Check in Vung Tau spots articles
+    if (VUNG_TAU_SPOTS_ARTICLES[spotId]) {
+      const target = VUNG_TAU_SPOTS_ARTICLES[spotId];
+      setArticle(target);
+      setCurrentView('article');
+      setActiveTab('');
+      setActiveLocation('vung-tau');
+      if (window.history && window.history.pushState) {
+        window.history.pushState({}, '', `/bai-viet/${target.id}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 4. Check in Vung Tau news
     const vungTauNews = VUNG_TAU_NEWS_LIST.find((n) => n.id === spotId);
     if (vungTauNews) {
       handleSelectVungTauNews(vungTauNews);
       return;
     }
-    let target = VUNG_TAU_SPOTS_ARTICLES[spotId];
-    if (!target) {
-      const matchKey = Object.keys(VUNG_TAU_SPOTS_ARTICLES).find(
-        (key) => spotId.includes(key) || key.includes(spotId)
-      );
-      target = matchKey ? VUNG_TAU_SPOTS_ARTICLES[matchKey] : PRIMARY_ARTICLE_DATA;
+
+    // 5. Partial match in TP HCM spots
+    const tpHcmMatchKey = Object.keys(TP_HCM_SPOTS_ARTICLES).find(
+      (key) => spotId.includes(key) || key.includes(spotId)
+    );
+    if (tpHcmMatchKey) {
+      const target = TP_HCM_SPOTS_ARTICLES[tpHcmMatchKey];
+      setArticle(target);
+      setCurrentView('article');
+      setActiveTab('');
+      setActiveLocation('tp-hcm');
+      if (window.history && window.history.pushState) {
+        window.history.pushState({}, '', `/bai-viet/${target.id}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+
+    // 6. Partial match in Vung Tau spots
+    const vungTauMatchKey = Object.keys(VUNG_TAU_SPOTS_ARTICLES).find(
+      (key) => spotId.includes(key) || key.includes(spotId)
+    );
+    const target = vungTauMatchKey ? VUNG_TAU_SPOTS_ARTICLES[vungTauMatchKey] : PRIMARY_ARTICLE_DATA;
     setArticle(target);
     setCurrentView('article');
     setActiveTab('');
-    setActiveLocation('vung-tau');
+    const isVungTauLoc = target.destination.region?.slug === 'vung-tau';
+    setActiveLocation(isVungTauLoc ? 'vung-tau' : 'tp-hcm');
     if (window.history && window.history.pushState) {
       window.history.pushState({}, '', `/bai-viet/${target.id}`);
     }
@@ -280,6 +329,8 @@ export default function App() {
                   onSelectSubItem={(item) => {
                     handleSelectSpotArticle(item.id);
                   }}
+                  onNavigateToNews={handleNavigateToNews}
+                  onSelectVungTauNews={handleSelectVungTauNews}
                 />
               )
             ) : currentView === 'tp-hcm-guide' ? (
@@ -298,6 +349,8 @@ export default function App() {
                   onSelectSubItem={(item) => {
                     handleSelectSpotArticle(item.id);
                   }}
+                  onNavigateToNews={handleNavigateToNews}
+                  onSelectTpHcmNews={handleSelectTpHcmNews}
                 />
               )
             ) : (

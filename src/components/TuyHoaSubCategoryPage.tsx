@@ -39,7 +39,7 @@ export const TuyHoaSubCategoryPage: React.FC<TuyHoaSubCategoryPageProps> = ({
                 {categoryData.title}
               </span>
               <span>•</span>
-              <span className="font-medium text-stone-600">Cẩm nang Du lịch Tuy Hoà (Phú Yên)</span>
+              <span className="font-medium text-stone-600">Du lịch Tuy Hoà (Phú Yên)</span>
             </div>
 
             <h1 
@@ -351,10 +351,10 @@ export const TuyHoaSubCategoryPage: React.FC<TuyHoaSubCategoryPageProps> = ({
           <Info className="w-5 h-5 text-red-700 shrink-0 mt-0.5" />
           <div>
             <p className="font-bold text-stone-900 text-sm">
-              Bạn cần thêm thông tin tổng quan khác về Tuy Hoà?
+              Bạn cần thêm thông tin khám phá tại Tuy Hoà?
             </p>
             <p className="mt-1">
-              Hãy bấm chọn sang tab <button onClick={onNavigateToGuidePage} className="text-red-700 font-bold underline cursor-pointer">Cẩm nang</button> để xem toàn bộ cẩm nang du lịch tổng hợp bao gồm thời điểm du lịch đẹp nhất, phương tiện di chuyển, cách đặt phòng và bản đồ ăn uống Tuy Hoà.
+              Khám phá thêm các chuyên mục <strong className="text-red-700">Vui chơi</strong>, <strong className="text-red-700">Lưu trú</strong> và <strong className="text-red-700">Ẩm thực</strong> trên thanh điều hướng để chuẩn bị cho chuyến đi trọn vẹn nhất.
             </p>
           </div>
         </div>

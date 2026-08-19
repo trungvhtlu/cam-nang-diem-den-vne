@@ -118,10 +118,10 @@ export interface ArticleData {
   }[];
   manualRelatedArticles: RelatedManualArticle[];
   autoRecommendations: {
-    handbookRegion: TravelHandbook;    // Cẩm nang du lịch Tuy Hoà
+    handbookRegion?: TravelHandbook;   // Cẩm nang du lịch cấp khu vực/quận huyện (VD: Tuy Hoà)
     handbookProvince: TravelHandbook;  // Cẩm nang du lịch Đăk Lăk
     nearbyHandbook?: TravelHandbook;   // Cẩm nang du lịch địa điểm lân cận nổi bật (VD: Quy Nhơn / Nha Trang)
-    regionArticles: RecommendedArticle[];    // Tin bài đáng chú ý của Tuy Hoà
+    regionArticles: RecommendedArticle[];    // Tin bài đáng chú ý của Tuy Hoà hoặc Các địa điểm du lịch Đắk Lắk
     provinceArticles: RecommendedArticle[];  // Tin bài đáng chú ý của Đăk Lăk
     nearbyArticles?: RecommendedArticle[];   // Tin bài du lịch địa điểm lân cận
   };

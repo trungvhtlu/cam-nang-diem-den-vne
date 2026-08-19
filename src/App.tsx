@@ -3,50 +3,170 @@ import { VnExpressHeader } from './components/VnExpressHeader';
 import { DestinationSubNav } from './components/DestinationSubNav';
 import { ArticleContent } from './components/ArticleContent';
 import { ArticleFooterSections } from './components/ArticleFooterSections';
-import { TuyHoaGuidePage } from './components/TuyHoaGuidePage';
-import { TuyHoaSubCategoryPage } from './components/TuyHoaSubCategoryPage';
+import { VungTauGuidePage } from './components/VungTauGuidePage';
+import { TpHcmGuidePage } from './components/TpHcmGuidePage';
+import { SubCategoryListingPage } from './components/SubCategoryListingPage';
+import { NewsListingPage } from './components/NewsListingPage';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { PRIMARY_ARTICLE_DATA } from './data/articleData';
-import { TUY_HOA_SUB_CATEGORIES } from './data/tuyHoaCategoriesData';
+import { VUNG_TAU_SUB_CATEGORIES } from './data/vungTauCategoriesData';
+import { TP_HCM_SUB_CATEGORIES } from './data/tpHcmCategoriesData';
+import { VUNG_TAU_SPOTS_ARTICLES } from './data/destinationArticles';
+import { createTpHcmArticleData, TpHcmNewsItem, TP_HCM_NEWS_LIST } from './data/tpHcmNewsData';
+import { createVungTauArticleData, VungTauNewsItem, VUNG_TAU_NEWS_LIST } from './data/vungTauNewsData';
 import { CommentItem } from './types';
 
 export default function App() {
   const [article, setArticle] = useState(PRIMARY_ARTICLE_DATA);
-  const [currentView, setCurrentView] = useState<'article' | 'tuy-hoa-guide'>('article');
-  const [activeTab, setActiveTab] = useState<string>('cam-nang');
+  const [currentView, setCurrentView] = useState<'article' | 'vung-tau-guide' | 'tp-hcm-guide' | 'news-listing'>('article');
+  const [activeTab, setActiveTab] = useState<string>('');
+  const [activeLocation, setActiveLocation] = useState<'vung-tau' | 'tp-hcm'>('vung-tau');
 
   // Sync state with URL path
   useEffect(() => {
     const path = window.location.pathname;
-    if (path.includes('/du-lich/tuy-hoa')) {
-      setCurrentView('tuy-hoa-guide');
+    if (path.includes('/du-lich/vung-tau/tin-tuc')) {
+      setCurrentView('news-listing');
+      setActiveLocation('vung-tau');
+    } else if (path.includes('/du-lich/tp-hcm/tin-tuc')) {
+      setCurrentView('news-listing');
+      setActiveLocation('tp-hcm');
+    } else if (path.includes('/du-lich/tp-hcm')) {
+      setCurrentView('tp-hcm-guide');
+      setActiveLocation('tp-hcm');
       const parts = path.split('/');
       const tab = parts[parts.length - 1];
-      if (tab && TUY_HOA_SUB_CATEGORIES[tab]) {
+      if (tab && TP_HCM_SUB_CATEGORIES[tab]) {
         setActiveTab(tab);
-      } else if (tab === 'cam-nang') {
-        setActiveTab('cam-nang');
       } else {
-        setActiveTab('cam-nang');
+        setActiveTab('');
+      }
+    } else if (path.includes('/du-lich/vung-tau')) {
+      setCurrentView('vung-tau-guide');
+      setActiveLocation('vung-tau');
+      const parts = path.split('/');
+      const tab = parts[parts.length - 1];
+      if (tab && VUNG_TAU_SUB_CATEGORIES[tab]) {
+        setActiveTab(tab);
+      } else {
+        setActiveTab('');
       }
     } else {
       setCurrentView('article');
     }
   }, []);
 
-  const updateSimulatedUrl = (view: 'article' | 'tuy-hoa-guide', tab: string = 'cam-nang') => {
+  const updateSimulatedUrl = (
+    view: 'article' | 'vung-tau-guide' | 'tp-hcm-guide' | 'news-listing',
+    tab: string = '',
+    loc: 'vung-tau' | 'tp-hcm' = activeLocation
+  ) => {
     setCurrentView(view);
     setActiveTab(tab);
+    setActiveLocation(loc);
     
-    let urlPath = '/bai-viet/ngoi-chua-dak-lak-dieu-khac-quan-am';
-    if (view === 'tuy-hoa-guide') {
-      urlPath = `/du-lich/tuy-hoa/${tab}`;
+    let urlPath = `/bai-viet/${article.id}`;
+    if (view === 'vung-tau-guide') {
+      urlPath = tab ? `/du-lich/vung-tau/${tab}` : `/du-lich/vung-tau`;
+    } else if (view === 'tp-hcm-guide') {
+      urlPath = tab ? `/du-lich/tp-hcm/${tab}` : `/du-lich/tp-hcm`;
+    } else if (view === 'news-listing') {
+      urlPath = `/du-lich/${loc}/tin-tuc`;
     }
     
     if (window.history && window.history.pushState) {
       window.history.pushState({}, '', urlPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateToNews = (loc: 'vung-tau' | 'tp-hcm' = 'vung-tau') => {
+    updateSimulatedUrl('news-listing', '', loc);
+  };
+
+  // Open specific spot article with full article layout
+  const handleSelectSpotArticle = (spotId: string) => {
+    if (spotId === 'vung-tau') {
+      updateSimulatedUrl('vung-tau-guide', '', 'vung-tau');
+      return;
+    }
+    if (spotId === 'tp-hcm') {
+      updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm');
+      return;
+    }
+    const tpHcmNews = TP_HCM_NEWS_LIST.find((n) => n.id === spotId);
+    if (tpHcmNews) {
+      handleSelectTpHcmNews(tpHcmNews);
+      return;
+    }
+    const vungTauNews = VUNG_TAU_NEWS_LIST.find((n) => n.id === spotId);
+    if (vungTauNews) {
+      handleSelectVungTauNews(vungTauNews);
+      return;
+    }
+    let target = VUNG_TAU_SPOTS_ARTICLES[spotId];
+    if (!target) {
+      const matchKey = Object.keys(VUNG_TAU_SPOTS_ARTICLES).find(
+        (key) => spotId.includes(key) || key.includes(spotId)
+      );
+      target = matchKey ? VUNG_TAU_SPOTS_ARTICLES[matchKey] : PRIMARY_ARTICLE_DATA;
+    }
+    setArticle(target);
+    setCurrentView('article');
+    setActiveTab('');
+    setActiveLocation('vung-tau');
+    if (window.history && window.history.pushState) {
+      window.history.pushState({}, '', `/bai-viet/${target.id}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Open Vung Tau news article
+  const handleSelectVungTauNews = (item: VungTauNewsItem) => {
+    const articleData = createVungTauArticleData(item);
+    setArticle(articleData);
+    setCurrentView('article');
+    setActiveTab('');
+    setActiveLocation('vung-tau');
+    if (window.history && window.history.pushState) {
+      window.history.pushState({}, '', `/bai-viet/${item.id}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Open TP HCM news article
+  const handleSelectTpHcmNews = (item: TpHcmNewsItem) => {
+    const articleData = createTpHcmArticleData(item);
+    setArticle(articleData);
+    setCurrentView('article');
+    setActiveTab('');
+    setActiveLocation('tp-hcm');
+    if (window.history && window.history.pushState) {
+      window.history.pushState({}, '', `/bai-viet/${item.id}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectArticleById = (id: string) => {
+    if (id === 'vung-tau') {
+      updateSimulatedUrl('vung-tau-guide', '', 'vung-tau');
+      return;
+    }
+    if (id === 'tp-hcm') {
+      updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm');
+      return;
+    }
+    const tpHcmItem = TP_HCM_NEWS_LIST.find((n) => n.id === id);
+    if (tpHcmItem) {
+      handleSelectTpHcmNews(tpHcmItem);
+      return;
+    }
+    const vungTauItem = VUNG_TAU_NEWS_LIST.find((n) => n.id === id);
+    if (vungTauItem) {
+      handleSelectVungTauNews(vungTauItem);
+      return;
+    }
+    handleSelectSpotArticle(id);
   };
 
   // Add a new comment
@@ -108,24 +228,75 @@ export default function App() {
             hierarchy={article.destination}
             currentView={currentView}
             activeTab={activeTab}
-            onSelectTab={(tabId) => updateSimulatedUrl('tuy-hoa-guide', tabId)}
-            onNavigateToTuyHoaGuide={() => updateSimulatedUrl('tuy-hoa-guide', 'cam-nang')}
-            onNavigateToArticle={() => updateSimulatedUrl('article')}
+            activeLocation={activeLocation}
+            onSelectTab={(tabId) => {
+              const targetGuide = activeLocation === 'tp-hcm' ? 'tp-hcm-guide' : 'vung-tau-guide';
+              updateSimulatedUrl(targetGuide, tabId, activeLocation);
+            }}
+            onNavigateToVungTauGuide={() => updateSimulatedUrl('vung-tau-guide', '', 'vung-tau')}
+            onNavigateToTpHcmGuide={() => updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm')}
+            onNavigateToArticle={() => {
+              handleSelectTpHcmNews(TP_HCM_NEWS_LIST[0]);
+            }}
+            onNavigateToNews={handleNavigateToNews}
+            onSelectLocation={(loc) => {
+              setActiveLocation(loc);
+              if (currentView === 'news-listing') {
+                updateSimulatedUrl('news-listing', '', loc);
+              } else if (loc === 'tp-hcm') {
+                updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm');
+              } else {
+                updateSimulatedUrl('vung-tau-guide', '', 'vung-tau');
+              }
+            }}
           />
 
           {/* 3. NỘI DUNG CHÍNH */}
           <main className="pb-16 bg-[#FDFCF8]">
-            {currentView === 'tuy-hoa-guide' ? (
-              activeTab === 'cam-nang' ? (
-                <TuyHoaGuidePage 
-                  onNavigateBackToArticle={() => updateSimulatedUrl('article')} 
+            {currentView === 'news-listing' ? (
+              <NewsListingPage
+                location={activeLocation}
+                onChangeLocation={(loc) => {
+                  setActiveLocation(loc);
+                  updateSimulatedUrl('news-listing', '', loc);
+                }}
+                onSelectVungTauNews={handleSelectVungTauNews}
+                onSelectTpHcmNews={handleSelectTpHcmNews}
+                onNavigateBack={() => updateSimulatedUrl('article')}
+              />
+            ) : currentView === 'vung-tau-guide' ? (
+              !activeTab || !VUNG_TAU_SUB_CATEGORIES[activeTab] ? (
+                <VungTauGuidePage 
+                  onNavigateBackToArticle={() => updateSimulatedUrl('article')}
+                  onNavigateToTpHcmGuide={() => updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm')}
+                  onSelectSpotArticle={handleSelectSpotArticle}
+                  onSelectVungTauNews={handleSelectVungTauNews}
+                  onNavigateToNews={handleNavigateToNews}
                 />
               ) : (
-                <TuyHoaSubCategoryPage
-                  categoryData={TUY_HOA_SUB_CATEGORIES[activeTab] || TUY_HOA_SUB_CATEGORIES['vui-choi']}
-                  onNavigateToGuidePage={() => updateSimulatedUrl('tuy-hoa-guide', 'cam-nang')}
+                <SubCategoryListingPage
+                  categoryData={VUNG_TAU_SUB_CATEGORIES[activeTab]}
+                  destinationName="Vũng Tàu"
                   onSelectSubItem={(item) => {
-                    alert(`Đang mở bài viết chi tiết: ${item.title}`);
+                    handleSelectSpotArticle(item.id);
+                  }}
+                />
+              )
+            ) : currentView === 'tp-hcm-guide' ? (
+              !activeTab || !TP_HCM_SUB_CATEGORIES[activeTab] ? (
+                <TpHcmGuidePage 
+                  onNavigateBackToArticle={() => updateSimulatedUrl('article')}
+                  onNavigateToVungTauGuide={() => updateSimulatedUrl('vung-tau-guide', '', 'vung-tau')}
+                  onSelectSpotArticle={handleSelectSpotArticle}
+                  onSelectTpHcmNews={handleSelectTpHcmNews}
+                  onNavigateToNews={handleNavigateToNews}
+                />
+              ) : (
+                <SubCategoryListingPage
+                  categoryData={TP_HCM_SUB_CATEGORIES[activeTab]}
+                  destinationName="TP HCM"
+                  onSelectSubItem={(item) => {
+                    handleSelectSpotArticle(item.id);
                   }}
                 />
               )
@@ -134,7 +305,9 @@ export default function App() {
                 <ArticleContent
                   article={article}
                   onJumpToComments={handleJumpToComments}
-                  onNavigateToTuyHoaGuide={() => updateSimulatedUrl('tuy-hoa-guide', 'cam-nang')}
+                  onNavigateToVungTauGuide={() => updateSimulatedUrl('vung-tau-guide', '', 'vung-tau')}
+                  onNavigateToTpHcmGuide={() => updateSimulatedUrl('tp-hcm-guide', '', 'tp-hcm')}
+                  onSelectSpotArticle={handleSelectSpotArticle}
                 />
 
                 {/* 4. TAGS, RECOMMENDATION SECTIONS & COMMENTS SECTION */}
@@ -143,6 +316,8 @@ export default function App() {
                   comments={article.comments}
                   onAddComment={handleAddComment}
                   onLikeComment={handleLikeComment}
+                  onNavigateToNews={handleNavigateToNews}
+                  onSelectArticleById={handleSelectArticleById}
                 />
               </>
             )}
@@ -170,4 +345,3 @@ export default function App() {
     </div>
   );
 }
-

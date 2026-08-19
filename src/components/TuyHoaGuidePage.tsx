@@ -11,24 +11,133 @@ import {
   Bookmark, 
   MessageSquare, 
   ChevronRight, 
+  ChevronLeft,
   ArrowLeft,
   CheckCircle2,
   Info,
   Clock,
   Sparkles,
-  Camera
+  Camera,
+  ThumbsUp,
+  Send,
+  ArrowRight,
+  Compass,
+  Tag,
+  Newspaper
 } from 'lucide-react';
+import { CommentItem } from '../types';
+import { TUY_HOA_SUB_DESTINATIONS_LIST } from '../data/destinationArticles';
+import { DAK_LAK_NEWS_LIST, DakLakNewsItem } from '../data/dakLakNewsData';
 
 interface TuyHoaGuidePageProps {
   onNavigateBackToArticle?: () => void;
+  onSelectSpotArticle?: (spotId: string) => void;
+  onSelectDakLakNews?: (item: DakLakNewsItem) => void;
+  onNavigateToNews?: (loc: 'tuy-hoa' | 'dak-lak') => void;
 }
 
+const INITIAL_GUIDE_COMMENTS: CommentItem[] = [
+  {
+    id: 'cmt-guide-1',
+    author: 'Trần Văn Cường',
+    avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80',
+    time: '26/5/2024, 08:45',
+    content: 'Cẩm nang Tuy Hòa rất chi tiết và thiết thực. Mùa hè này mình vừa đưa cả nhà đi 4 ngày 3 đêm, ấn tượng nhất là hải đăng Mũi Điện đón bình minh sớm và hải sản ở Vịnh Vũng Rô tươi ngon giá rất hợp lý.',
+    likes: 42,
+    replies: [
+      {
+        id: 'rep-guide-1',
+        author: 'Nguyễn Thị Mai',
+        time: '26/5/2024, 09:30',
+        content: 'Gia đình bạn đi xe máy hay thuê taxi vậy? Cung đường ven biển ra Mũi Điện đi xe có thuận tiện không bạn?',
+        likes: 11
+      },
+      {
+        id: 'rep-guide-2',
+        author: 'Trần Văn Cường',
+        time: '26/5/2024, 09:45',
+        content: 'Đường ven biển Phước Tân - Bãi Ngà trải nhựa phẳng lỳ rất đẹp nhé bạn, chạy xe máy ngắm cảnh biển và núi non hùng vĩ cực kỳ tuyệt vời.',
+        likes: 18
+      }
+    ]
+  },
+  {
+    id: 'cmt-guide-2',
+    author: 'Lê Thanh Thảo',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80',
+    time: '25/5/2024, 16:15',
+    content: 'Quảng trường Tháp Nghinh Phong buổi tối có trình diễn ánh sáng laser và gió biển thổi lồng lộng mát rượi. Đồ ăn Tuy Hòa ngon mà giá cả bình dân, đặc biệt là bánh xèo tôm nhảy và mắt cá ngừ đại dương hầm thuốc bắc.',
+    likes: 56
+  },
+  {
+    id: 'cmt-guide-3',
+    author: 'Hoàng Minh Quân',
+    avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&h=100&q=80',
+    time: '24/5/2024, 11:20',
+    content: 'Đã lưu lại cẩm nang này cho chuyến đi của cơ quan tháng 7 tới. Hệ thống bài viết chi tiết về từng điểm du lịch nhỏ bên dưới giúp dễ dàng lên lịch trình cụ thể từng ngày.',
+    likes: 29
+  }
+];
+
 export const TuyHoaGuidePage: React.FC<TuyHoaGuidePageProps> = ({
-  onNavigateBackToArticle
+  onNavigateBackToArticle,
+  onSelectSpotArticle,
+  onSelectDakLakNews,
+  onNavigateToNews
 }) => {
   const [activeSection, setActiveSection] = useState('tuy-hoa-mua-nao-dep');
   const [liked, setLiked] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
+  
+  // Comments state
+  const [comments, setComments] = useState<CommentItem[]>(INITIAL_GUIDE_COMMENTS);
+  const [newCommentText, setNewCommentText] = useState('');
+  const [filterMode, setFilterMode] = useState<'latest' | 'popular'>('latest');
+
+  // Dak Lak News pagination state (10 items per page)
+  const [dakLakPage, setDakLakPage] = useState(1);
+  const DAK_LAK_PER_PAGE = 10;
+  const totalDakLakPages = Math.ceil(DAK_LAK_NEWS_LIST.length / DAK_LAK_PER_PAGE);
+  const paginatedDakLakNews = DAK_LAK_NEWS_LIST.slice(
+    (dakLakPage - 1) * DAK_LAK_PER_PAGE,
+    dakLakPage * DAK_LAK_PER_PAGE
+  );
+
+  const handleAddComment = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCommentText.trim()) return;
+    const newComment: CommentItem = {
+      id: `cmt-guide-${Date.now()}`,
+      author: 'Bạn',
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80',
+      time: 'Vừa xong',
+      content: newCommentText.trim(),
+      likes: 0,
+      isLiked: false
+    };
+    setComments([newComment, ...comments]);
+    setNewCommentText('');
+  };
+
+  const handleLikeComment = (id: string) => {
+    setComments(prev => prev.map(cmt => {
+      if (cmt.id === id) {
+        return {
+          ...cmt,
+          likes: cmt.isLiked ? cmt.likes - 1 : cmt.likes + 1,
+          isLiked: !cmt.isLiked
+        };
+      }
+      return cmt;
+    }));
+  };
+
+  const sortedComments = [...comments].sort((a, b) => {
+    if (filterMode === 'popular') {
+      return b.likes - a.likes;
+    }
+    return 0;
+  });
 
   const sections = [
     { id: 'tuy-hoa-mua-nao-dep', title: 'Tuy Hoà mùa nào đẹp', icon: Sun },
@@ -57,12 +166,12 @@ export const TuyHoaGuidePage: React.FC<TuyHoaGuidePageProps> = ({
       <div className="relative w-full h-[280px] sm:h-[380px] md:h-[460px] overflow-hidden bg-stone-900 border-b border-stone-800 group shadow-sm">
         <img
           src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80"
-          alt="Cẩm nang du lịch Tuy Hoà - Phú Yên"
+          alt="Du lịch Tuy Hoà - Phú Yên"
           className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/65 flex flex-col items-center justify-center text-center p-4">
           <span className="text-white/90 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-1 sm:mb-2 drop-shadow-md">
-            CẨM NANG DU LỊCH
+            KHÁM PHÁ DU LỊCH
           </span>
           <h1 
             className="text-white text-5xl sm:text-7xl md:text-8xl drop-shadow-2xl font-normal leading-tight py-1"
@@ -83,7 +192,7 @@ export const TuyHoaGuidePage: React.FC<TuyHoaGuidePageProps> = ({
         </p>
 
         {/* Sticky Table of Contents / Quick Section Selector (Without header title) */}
-        <nav aria-label="Mục lục cẩm nang" className="mb-10 bg-[#F2F0E8] border border-stone-300 rounded-2xl p-4 sm:p-5 shadow-xs font-sans">
+        <nav aria-label="Mục lục khám phá" className="mb-10 bg-[#F2F0E8] border border-stone-300 rounded-2xl p-4 sm:p-5 shadow-xs font-sans">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
           {sections.map((sec, idx) => {
             const IconComp = sec.icon;
@@ -503,14 +612,372 @@ export const TuyHoaGuidePage: React.FC<TuyHoaGuidePageProps> = ({
           <p className="text-xs text-stone-500">
             Đánh giá 4.9/5 dựa trên 340 lượt đánh giá từ độc giả VnExpress Du Lịch.
           </p>
-          <button 
-            onClick={onNavigateBackToArticle}
-            className="mt-3 inline-flex items-center space-x-2 bg-red-700 hover:bg-red-800 text-white font-bold px-5 py-2.5 rounded-full text-xs transition cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Đọc lại bài viết Chùa Phước Điền</span>
-          </button>
+          {onNavigateBackToArticle && (
+            <button 
+              onClick={onNavigateBackToArticle}
+              className="mt-3 inline-flex items-center space-x-2 bg-red-700 hover:bg-red-800 text-white font-bold px-5 py-2.5 rounded-full text-xs transition cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Đọc lại bài viết Chùa Phước Điền</span>
+            </button>
+          )}
         </div>
+      </section>
+
+      {/* ---------------- 8. PHẦN COMMENT Ý KIẾN ĐỘC GIẢ (GIỐNG TIN BÀI CHÙA PHƯỚC ĐIỀN) ---------------- */}
+      <section id="comments-section" className="border-t-2 border-stone-200 pt-8 mt-12 mb-14 font-sans">
+        {/* Comments Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-stone-200 pb-3 mb-6 gap-3">
+          <div className="flex items-center space-x-2">
+            <MessageSquare className="w-5 h-5 text-red-700" />
+            <h3 className="text-xl sm:text-2xl font-bold text-stone-900">
+              Ý kiến <span className="text-stone-500 font-normal text-lg">({comments.length})</span>
+            </h3>
+          </div>
+
+          <div className="flex items-center space-x-2 text-xs font-semibold">
+            <span className="text-stone-500">Sắp xếp theo:</span>
+            <button
+              onClick={() => setFilterMode('latest')}
+              className={`px-3 py-1 rounded-full transition cursor-pointer ${
+                filterMode === 'latest'
+                  ? 'bg-red-700 text-white shadow-xs'
+                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              }`}
+            >
+              Mới nhất
+            </button>
+            <button
+              onClick={() => setFilterMode('popular')}
+              className={`px-3 py-1 rounded-full transition cursor-pointer ${
+                filterMode === 'popular'
+                  ? 'bg-red-700 text-white shadow-xs'
+                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+              }`}
+            >
+              Quan tâm nhất
+            </button>
+          </div>
+        </div>
+
+        {/* Comment Input Form */}
+        <form onSubmit={handleAddComment} className="mb-8">
+          <div className="bg-stone-50 border border-stone-300 rounded-2xl p-4 focus-within:border-red-700 focus-within:ring-1 focus-within:ring-red-700 transition">
+            <textarea
+              value={newCommentText}
+              onChange={(e) => setNewCommentText(e.target.value)}
+              placeholder="Chia sẻ cảm nhận hoặc kinh nghiệm du lịch Tuy Hoà của bạn..."
+              rows={3}
+              className="w-full bg-transparent text-sm sm:text-base text-stone-800 placeholder-stone-400 focus:outline-hidden resize-none"
+            />
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-stone-200">
+              <span className="text-xs text-stone-400">
+                Ý kiến của bạn sẽ được kiểm duyệt theo quy định
+              </span>
+              <button
+                type="submit"
+                disabled={!newCommentText.trim()}
+                className={`inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${
+                  newCommentText.trim()
+                    ? 'bg-red-700 text-white hover:bg-red-800 cursor-pointer'
+                    : 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                }`}
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Gửi ý kiến</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        {/* Comments List */}
+        <div className="space-y-6">
+          {sortedComments.map((comment) => (
+            <div key={comment.id} className="border-b border-stone-200 pb-5">
+              <div className="flex items-start space-x-3">
+                <img
+                  src={
+                    comment.avatar ||
+                    'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80'
+                  }
+                  alt={comment.author}
+                  className="w-10 h-10 rounded-full object-cover shrink-0"
+                />
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm font-bold text-stone-900">{comment.author}</span>
+                      <span className="text-xs text-stone-400">•</span>
+                      <span className="text-xs text-stone-400">{comment.time}</span>
+                    </div>
+                  </div>
+                  <p className="text-sm sm:text-base text-stone-800 my-2 leading-relaxed font-sans">
+                    {comment.content}
+                  </p>
+                  <div className="flex items-center space-x-4 text-xs font-semibold text-stone-500">
+                    <button
+                      onClick={() => handleLikeComment(comment.id)}
+                      className="flex items-center space-x-1 hover:text-red-700 transition cursor-pointer"
+                    >
+                      <ThumbsUp className={`w-3.5 h-3.5 ${comment.isLiked ? 'text-red-700 fill-red-700' : ''}`} />
+                      <span>Thích {comment.likes > 0 && `(${comment.likes})`}</span>
+                    </button>
+                    <button className="hover:text-red-700 transition cursor-pointer">
+                      Trả lời
+                    </button>
+                    <button className="hover:text-stone-700 transition cursor-pointer">
+                      Chia sẻ
+                    </button>
+                  </div>
+
+                  {/* Nested Replies */}
+                  {comment.replies && comment.replies.length > 0 && (
+                    <div className="mt-4 pl-4 border-l-2 border-red-700/40 space-y-4">
+                      {comment.replies.map((reply) => (
+                        <div key={reply.id} className="bg-stone-100/80 p-3 rounded-xl">
+                          <div className="flex items-center space-x-2">
+                            <span className="text-xs font-bold text-stone-900">{reply.author}</span>
+                            <span className="text-[11px] text-stone-400">•</span>
+                            <span className="text-[11px] text-stone-400">{reply.time}</span>
+                          </div>
+                          <p className="text-xs sm:text-sm text-stone-800 my-1 leading-relaxed">
+                            {reply.content}
+                          </p>
+                          <div className="flex items-center space-x-3 text-[11px] text-stone-500">
+                            <button className="flex items-center space-x-1 hover:text-red-700">
+                              <ThumbsUp className="w-3 h-3" />
+                              <span>Thích ({reply.likes})</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------------- 9. BLOCK CÁC ĐỊA ĐIỂM DU LỊCH TUY HOÀ (DƯỚI COMMENT) ---------------- */}
+      <section className="mt-12 pt-8 border-t-2 border-stone-200 font-sans">
+        {/* Block Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-red-700 pb-3 mb-6 gap-2">
+          <div>
+            <div className="flex items-center space-x-2 mb-1">
+              <span className="w-2.5 h-6 rounded-full bg-red-700 inline-block"></span>
+              <h3 
+                className="text-xl sm:text-2xl font-black text-stone-900 uppercase tracking-tight"
+                style={{ fontFamily: "'Merriweather', serif" }}
+              >
+                Các địa điểm du lịch Tuy Hoà
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 font-medium">
+              Khám phá danh thắng, di tích lịch sử và các điểm vui chơi nổi tiếng bên trong Tuy Hoà (Phú Yên)
+            </p>
+          </div>
+          {onNavigateToNews && (
+            <button
+              onClick={() => onNavigateToNews('tuy-hoa')}
+              className="text-xs sm:text-sm font-bold text-red-700 hover:text-red-800 hover:underline flex items-center space-x-1 cursor-pointer transition shrink-0"
+            >
+              <span>Xem thêm</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+
+        {/* Grid of sub-destinations (Chỉ hiển thị Ảnh thumb, title và đoạn giới thiệu ngắn) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {TUY_HOA_SUB_DESTINATIONS_LIST.map((spot) => (
+            <div
+              key={spot.id}
+              onClick={() => onSelectSpotArticle && onSelectSpotArticle(spot.id)}
+              className="group bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col cursor-pointer transform hover:-translate-y-1"
+            >
+              {/* 1. Ảnh thumb */}
+              <div className="relative aspect-16/10 overflow-hidden bg-stone-100">
+                <img
+                  src={spot.image}
+                  alt={spot.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* 2. Title & 3. Đoạn giới thiệu ngắn */}
+              <div className="p-4 flex-1 flex flex-col justify-start">
+                <h4 
+                  className="text-sm sm:text-base font-bold text-stone-900 line-clamp-2 group-hover:text-red-700 transition leading-snug mb-2"
+                  style={{ fontFamily: "'Merriweather', serif" }}
+                >
+                  {spot.title}
+                </h4>
+
+                <p className="text-xs text-stone-600 line-clamp-3 leading-relaxed">
+                  {spot.summary}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------------- 10. BLOCK DU LỊCH ĐĂK LĂK (PHÂN TRANG 10 TIN/TRANG) ---------------- */}
+      <section id="dak-lak-travel-section" className="mt-14 pt-8 border-t-2 border-stone-200 font-sans">
+        {/* Block Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b-2 border-red-700 pb-3 mb-6 gap-2">
+          <div>
+            <div className="flex items-center space-x-2 mb-1">
+              <span className="w-2.5 h-6 rounded-full bg-red-700 inline-block"></span>
+              <h3 
+                className="text-xl sm:text-2xl font-black text-stone-900 uppercase tracking-tight"
+                style={{ fontFamily: "'Merriweather', serif" }}
+              >
+                Du lịch Đăk Lăk
+              </h3>
+            </div>
+            <p className="text-xs sm:text-sm text-stone-600 font-medium">
+              Tin tức, cẩm nang khám phá thiên nhiên, văn hóa cồng chiêng và ẩm thực xứ cà phê
+            </p>
+          </div>
+          <div className="flex items-center space-x-3 shrink-0">
+            <span className="text-xs font-semibold text-stone-500 bg-stone-100 border border-stone-200 px-3 py-1 rounded-full">
+              {DAK_LAK_NEWS_LIST.length} tin bài
+            </span>
+            {onNavigateToNews && (
+              <button
+                onClick={() => onNavigateToNews('dak-lak')}
+                className="text-xs sm:text-sm font-bold text-red-700 hover:text-red-800 hover:underline flex items-center space-x-1 cursor-pointer transition"
+              >
+                <span>Xem thêm</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* 10 articles list per page */}
+        <div className="space-y-4">
+          {paginatedDakLakNews.map((news) => (
+            <article
+              key={news.id}
+              onClick={() => onSelectDakLakNews && onSelectDakLakNews(news)}
+              className="group bg-white hover:bg-stone-50/80 p-3 sm:p-4 rounded-xl border border-stone-200/80 hover:border-red-300 shadow-xs hover:shadow-sm transition cursor-pointer flex flex-col sm:flex-row gap-4 items-start"
+            >
+              {/* Thumbnail */}
+              <div className="w-full sm:w-56 h-48 sm:h-36 shrink-0 rounded-xl overflow-hidden bg-stone-100 relative">
+                <img
+                  src={news.image}
+                  alt={news.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <span className="absolute top-2.5 left-2.5 text-[10px] font-bold bg-black/60 backdrop-blur-xs text-white px-2 py-0.5 rounded">
+                  {news.category}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 flex flex-col justify-between h-full min-w-0 py-0.5">
+                <div>
+                  <h4 
+                    className="text-base sm:text-lg font-bold text-stone-900 group-hover:text-red-700 transition leading-snug mb-2 line-clamp-2"
+                    style={{ fontFamily: "'Merriweather', serif" }}
+                  >
+                    {news.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-stone-600 line-clamp-2 sm:line-clamp-3 leading-relaxed mb-3">
+                    {news.summary}
+                  </p>
+                </div>
+
+                {/* Metadata */}
+                <div className="flex items-center space-x-3 text-xs text-stone-400 font-sans pt-2 border-t border-stone-100">
+                  <span className="text-stone-600 font-medium">{news.author}</span>
+                  <span>•</span>
+                  <span>{news.publishDate}</span>
+                  <span>•</span>
+                  <span className="flex items-center space-x-1 text-stone-400">
+                    <Clock className="w-3 h-3" />
+                    <span>{news.readTime}</span>
+                  </span>
+                  <span className="hidden sm:inline">•</span>
+                  <span className="hidden sm:flex items-center space-x-1 text-stone-400">
+                    <MessageSquare className="w-3 h-3" />
+                    <span>{news.commentsCount}</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Pagination Controls */}
+        {totalDakLakPages > 1 && (
+          <div className="mt-8 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-stone-500 font-medium">
+              Đang xem trang <span className="font-bold text-stone-900">{dakLakPage}</span> / <span className="font-bold text-stone-900">{totalDakLakPages}</span> (Mỗi trang 10 tin bài)
+            </div>
+
+            <div className="flex items-center space-x-1 sm:space-x-2">
+              <button
+                onClick={() => {
+                  if (dakLakPage > 1) {
+                    setDakLakPage(dakLakPage - 1);
+                    document.getElementById('dak-lak-travel-section')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                disabled={dakLakPage === 1}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                  dakLakPage === 1
+                    ? 'text-stone-300 bg-stone-100 cursor-not-allowed'
+                    : 'text-stone-700 bg-stone-100 hover:bg-stone-200'
+                }`}
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">Trang trước</span>
+              </button>
+
+              {Array.from({ length: totalDakLakPages }, (_, i) => i + 1).map((pageNum) => (
+                <button
+                  key={pageNum}
+                  onClick={() => {
+                    setDakLakPage(pageNum);
+                    document.getElementById('dak-lak-travel-section')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center ${
+                    dakLakPage === pageNum
+                      ? 'bg-red-700 text-white shadow-xs'
+                      : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                  }`}
+                >
+                  {pageNum}
+                </button>
+              ))}
+
+              <button
+                onClick={() => {
+                  if (dakLakPage < totalDakLakPages) {
+                    setDakLakPage(dakLakPage + 1);
+                    document.getElementById('dak-lak-travel-section')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                disabled={dakLakPage === totalDakLakPages}
+                className={`flex items-center space-x-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                  dakLakPage === totalDakLakPages
+                    ? 'text-stone-300 bg-stone-100 cursor-not-allowed'
+                    : 'text-stone-700 bg-stone-100 hover:bg-stone-200'
+                }`}
+              >
+                <span className="hidden sm:inline">Trang sau</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
       </section>
     </article>
   </div>

@@ -22,36 +22,31 @@ export const VNEXPRESS_HEADER_CATEGORIES = [
 ];
 
 export const DESTINATION_SUB_TABS = [
-  { id: 'tat-ca', label: 'Tất cả', href: '#tat-ca' },
   { id: 'vui-choi', label: 'Vui chơi', href: '#vui-choi', isActive: true, badge: 'Đang xem' },
-  { id: 'cam-nang', label: 'Cẩm nang', href: '#cam-nang' },
   { id: 'luu-tru', label: 'Lưu trú', href: '#luu-tru' },
-  { id: 'am-thuc', label: 'Ẩm thực', href: '#am-thuc' },
-  { id: 'check-in', label: 'Check-in', href: '#check-in' },
-  { id: 'lich-trinh', label: 'Lịch trình 24h', href: '#lich-trinh' },
-  { id: 'tour-hot', label: 'Tour & Trải nghiệm', href: '#tour-hot' }
+  { id: 'am-thuc', label: 'Ẩm thực', href: '#am-thuc' }
 ];
 
 export const PRIMARY_ARTICLE_DATA: ArticleData = {
-  id: 'ngoi-chua-dak-lak-noi-tieng-voi-tuong-quan-am-dat-vao-tu-bien-5083194',
-  title: 'Ngôi chùa Đắk Lắk nổi tiếng với tượng Quan Âm dạt vào từ biển',
-  lead: 'Chùa Phước Điền (xã Hòa Xuân, khu vực Tuy Hòa cũ thuộc ranh giới kết nối du lịch Đắk Lắk - Duyên hải miền Trung) thu hút đông đảo du khách thập phương nhờ pho tượng Quan Âm bằng gỗ trôi dạt vào bờ biển được nhà chùa thỉnh về thờ phụng trang nghiêm.',
-  publishDate: 'Thứ bảy, 25/5/2024, 08:30 (GMT+7)',
+  id: 'dinh-doc-lap-sai-gon-di-tich-lich-su-quoc-gia-dac-biet',
+  title: 'Dinh Độc Lập - Di tích lịch sử biểu tượng giữa trái tim TP HCM',
+  lead: 'Tọa lạc giữa khuôn viên rợp bóng cây cổ thụ tại trung tâm Quận 1 (kết nối trực tiếp tuyến du lịch TP HCM - Vũng Tàu), Dinh Độc Lập là tuyệt tác kiến trúc kết hợp triết lý phương Đông và nghệ thuật hiện đại, chứng nhân cho những thời khắc lịch sử trọng đại của dân tộc.',
+  publishDate: 'Thứ tư, 19/8/2026, 08:30 (GMT+7)',
   author: 'Bùi Toàn - Tuấn Anh',
   authorRole: 'Phóng viên VnExpress Du Lịch',
   destination: {
-    province: { name: 'Đăk Lăk', slug: 'dak-lak' },
-    region: { name: 'Tuy Hoà', slug: 'tuy-hoa' },
+    province: { name: 'TP HCM', slug: 'tp-hcm' },
+    region: { name: 'Vũng Tàu', slug: 'vung-tau' },
     subCategory: { name: 'Vui chơi', slug: 'vui-choi' }
   },
   tags: [
-    'Đắk Lắk',
-    'Tuy Hòa',
-    'Chùa Phước Điền',
-    'Tượng Quan Âm',
-    'Du lịch tâm linh',
-    'Vui chơi Tuy Hòa',
-    'Điểm đến Tây Nguyên'
+    'TP HCM',
+    'Vũng Tàu',
+    'Dinh Độc Lập',
+    'Du lịch TP HCM',
+    'Vui chơi Vũng Tàu',
+    'Kiến trúc Sài Gòn',
+    'Điểm đến phương Nam'
   ],
   audioReaders: [
     { voice: 'Nữ miền Bắc (Hà Nội)', label: 'Giọng Nữ miền Bắc', duration: '4:15' },
@@ -61,33 +56,33 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
   manualRelatedArticles: [
     {
       id: 'related-1',
-      title: 'Hành trình khám phá các ngôi cổ tự linh thiêng trên cao nguyên Đắk Lắk',
+      title: 'Hành trình khám phá các công trình kiến trúc di sản hơn 100 năm tại TP HCM',
       url: '#',
-      publishTime: '24/5/2024'
+      publishTime: '18/8/2026'
     },
     {
       id: 'related-2',
-      title: 'Kinh nghiệm di chuyển cung đường biển nối liền Tây Nguyên và Nam Trung Bộ',
+      title: 'Kinh nghiệm trải nghiệm tàu cao tốc tuyến sông biển kết nối TP HCM và Vũng Tàu',
       url: '#',
-      publishTime: '22/5/2024'
+      publishTime: '17/8/2026'
     }
   ],
   contentSections: [
     {
       type: 'paragraph',
-      text: 'Nằm ẩn mình giữa những tán cây xanh mát tại địa phận giáp ranh kết nối tuyến du lịch cao nguyên Đắk Lắk và miền duyên hải Tuy Hòa, chùa Phước Điền từ lâu đã trở thành điểm dừng chân tâm linh quen thuộc của người dân địa phương và du khách gần xa. Không chỉ nổi bật với kiến trúc mang đậm nét văn hóa Phật giáo truyền thống, nơi đây còn chứa đựng câu chuyện kỳ diệu về bức tượng Bồ Tát Quan Âm bằng gỗ hiếm có.'
+      text: 'Nằm ngay trung tâm Quận 1 rợp bóng cây xanh, Dinh Độc Lập (Hội trường Thống Nhất) là một trong những điểm tham quan lịch sử - văn hóa hàng đầu thu hút hàng triệu du khách trong nước và quốc tế mỗi năm khi đến với TP HCM.'
     },
     {
       type: 'image',
       image: {
-        url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Không gian linh thiêng, thanh tịnh bên trong chánh điện chùa Phước Điền, nơi tôn trí pho tượng Quan Âm đặc biệt được nhiều du khách tới chiêm bái.',
+        url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Toàn cảnh Dinh Độc Lập tráng lệ soi bóng bên thảm cỏ xanh mướt và đài phun nước trung tâm. Ảnh: VnExpress Du Lịch',
         credit: 'Ảnh: Bùi Toàn'
       }
     },
     {
       type: 'paragraph',
-      text: 'Theo lời kể của các phật tử lâu năm, vào rạng sáng một ngày cuối năm 2005, ngư dân vùng biển gần đó phát hiện một pho tượng Phật bằng gỗ lim nguyên khối đang trôi dạt tấp vào bãi cát sau nhiều ngày sóng lớn. Tượng cao khoảng 1,6 m, dù thấm nước biển nhưng đường nét điêu khắc vẫn giữ được vẻ uy nghiêm, hiền từ và không hề bị mối mọt xâm hại.'
+      text: 'Công trình được thiết kế bởi Kiến trúc sư tài hoa Ngô Viết Thụ theo phong cách hiện đại kết hợp bố cục chữ Hán truyền thống mang ý nghĩa Cát Tường, tượng trưng cho sự thịnh vượng và trường tồn. Toàn bộ khuôn viên dinh rộng hơn 12 hecta với hơn 100 căn phòng được bài trí trang nhã.'
     },
     {
       type: 'subdestinations-widget',
@@ -95,11 +90,11 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
         title: 'Gợi ý điểm đến du lịch nổi bật',
         items: [
           {
-            id: 'tuy-hoa',
-            title: 'Tuy Hoà',
+            id: 'vung-tau',
+            title: 'Vũng Tàu',
             image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
             hasCameraIcon: false,
-            commentsCount: 21,
+            commentsCount: 68,
             url: '#'
           },
           {
@@ -119,11 +114,43 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
             url: '#'
           },
           {
+            id: 'da-lat',
+            title: 'Đà Lạt',
+            image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: true,
+            commentsCount: 142,
+            url: '#'
+          },
+          {
+            id: 'phu-quoc',
+            title: 'Phú Quốc',
+            image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: false,
+            commentsCount: 89,
+            url: '#'
+          },
+          {
             id: 'quy-nhon',
-            title: 'Eo Gió Quy Nhơn',
+            title: 'Quy Nhơn',
             image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80',
             hasCameraIcon: true,
             commentsCount: 48,
+            url: '#'
+          },
+          {
+            id: 'hoi-an',
+            title: 'Hội An',
+            image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: false,
+            commentsCount: 67,
+            url: '#'
+          },
+          {
+            id: 'can-tho',
+            title: 'Cần Thơ',
+            image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+            hasCameraIcon: true,
+            commentsCount: 54,
             url: '#'
           }
         ]
@@ -131,224 +158,192 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
     },
     {
       type: 'quote',
-      quoteText: 'Khi hay tin có pho tượng Bồ Tát trôi dạt vào bờ, nhà chùa cùng phật tử và chính quyền địa phương đã cẩn trọng thỉnh tượng về chùa tu bổ, làm lễ an vị. Từ đó đến nay, rất đông du khách đến chiêm bái, cầu bình an cho gia đình và cầu cho quốc thái dân an.',
-      quoteAuthor: 'Sư thầy trụ trì chùa Phước Điền chia sẻ với VnExpress'
+      quoteText: 'Dinh Độc Lập không chỉ là một công trình kiến trúc tuyệt mỹ mà còn là nơi lưu giữ linh hồn và ký ức lịch sử hào hùng của Sài Gòn - TP HCM.',
+      quoteAuthor: 'Ban Quản lý Di tích Lịch sử Dinh Độc Lập'
     },
     {
       type: 'paragraph',
-      text: 'Pho tượng được an vị trang nghiêm tại khuôn viên Điện Quan Âm nhìn ra hướng Đông. Xung quanh là vườn cây bồ đề và hồ hoa súng tỏa hương thơm mát. Khi ánh nắng sớm rọi qua những tán lá, bức tượng tôn lên vẻ trầm mặc, uy nghi khiến ai đặt chân đến cũng cảm nhận được sự bình yên trong tâm hồn.'
+      text: 'Du khách khi đến đây có thể tham quan phòng khánh tiết lộng lẫy, phòng họp nội các, khu nhà ở của gia đình tổng thống và hệ thống hầm chỉ huy kiên cố được trang bị bản đồ tác chiến và máy móc thông tin liên lạc nguyên bản thời kỳ trước 1975.'
     },
     {
       type: 'image',
       image: {
-        url: 'https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Tượng Quan Âm được chạm khắc tinh xảo từ gỗ quý nguyên khối, giữ nguyên vân gỗ bóng mờ tự nhiên sau khi được thỉnh về từ biển lớn.',
+        url: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Từ ban công Dinh Độc Lập nhìn ra đại lộ Lê Duẩn thẳng tắp rợp bóng me bay tuyệt đẹp.',
         credit: 'Ảnh: Tuấn Anh'
       }
     },
     {
       type: 'infobox',
-      infoboxTitle: 'Cẩm nang cho du khách ghé thăm Chùa Phước Điền',
+      infoboxTitle: 'Cẩm nang cho du khách ghé thăm Dinh Độc Lập',
       infoboxItems: [
-        'Thời gian mở cửa: Từ 05:30 đến 18:00 hằng ngày, kể cả dịp lễ Tết.',
-        'Trang phục: Khách tham quan cần mặc trang phục lịch sự, kín đáo (quần dài, áo có tay) khi vào chánh điện và khu vực linh thiêng.',
-        'Thời điểm tham quan lý tưởng: Buổi sáng sớm từ 7:00 - 9:00 hoặc lúc hoàng hôn buông xuống, không gian cực kỳ tĩnh lặng mát mẻ.',
-        'Kết hợp lịch trình: Có thể tham quan chùa kết hợp với các điểm check-in ven Tuy Hoà và hải trình khám phá hồ trên núi Đắk Lắk.'
+        'Thời gian mở cửa: Từ 08:00 đến 16:30 hằng ngày, kể cả thứ 7, Chủ nhật và ngày lễ.',
+        'Giá vé tham quan: 40.000 VNĐ / người lớn; 20.000 VNĐ / sinh viên; 10.000 VNĐ / trẻ em.',
+        'Trang phục: Du khách mặc trang phục lịch sự, không mang vũ khí, chất cháy nổ hay động vật vào khuôn viên.',
+        'Kết hợp lịch trình: Có thể dễ dàng đi bộ sang Bưu điện Trung tâm, Nhà thờ Đức Bà, Đường sách Nguyễn Văn Bình và bến tàu Saigon Waterbus.'
       ]
     },
     {
       type: 'paragraph',
-      text: 'Đặc biệt vào những ngày rằm, mùng một hay Lễ Phật Đản, Vu Lan, hàng nghìn du khách từ Buôn Ma Thuột (Đắk Lắk), Tuy Hòa và các tỉnh lân cận tìm về chùa tham dự lễ hoa đăng, nghe giảng pháp và thưởng thức những bữa cơm chay thanh tịnh do chính phật tử chuẩn bị. Cảnh quan nơi đây chính là sự giao hòa tuyệt đẹp giữa khí hậu mát mẻ của vùng cao nguyên với luồng gió mát lành từ biển thổi vào.'
-    },
-    {
-      type: 'image',
-      image: {
-        url: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1200&q=80',
-        caption: 'Khuôn viên tĩnh lặng với những mái ngói rêu phong và đèn lồng truyền thống tạo nên điểm đến yên bình trong hành trình khám phá Đắk Lắk - Tuy Hòa.',
-        credit: 'Ảnh: Bùi Toàn'
-      }
-    },
-    {
-      type: 'paragraph',
-      text: 'Du khách khi ghé thăm Đắk Lắk và Tuy Hòa không chỉ được chiêm ngưỡng thiên nhiên hùng vĩ, khám phá văn hóa cồng chiêng đặc sắc mà còn có dịp lắng lòng trước những chốn thiền môn thanh tịnh như chùa Phước Điền, nơi lưu giữ những duyên lành từ biển cả.'
+      text: 'Sau chuyến tham quan Dinh Độc Lập, du khách có thể dễ dàng kết nối hành trình khám phá phố biển Vũng Tàu kề cận chỉ bằng một chuyến tàu cao tốc 2 giờ hoặc xe limousine êm ái.'
     }
   ],
   autoRecommendations: {
     handbookRegion: {
-      id: 'handbook-tuy-hoa',
-      title: 'Cẩm nang du lịch Tuy Hoà',
-      subtitle: 'Thành phố hoa vàng trên cỏ xanh & biển cả',
-      destinationName: 'Tuy Hoà',
+      id: 'handbook-vung-tau',
+      title: 'Cẩm nang du lịch Vũng Tàu',
+      subtitle: 'Thành phố biển ngập tràn nắng gió kề cận TP HCM',
+      destinationName: 'Vũng Tàu',
       destinationType: 'region',
-      coverImage: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80',
-      summary: 'Tổng hợp chi tiết kinh nghiệm khám phá Tuy Hoà: từ Gành Đá Đĩa, Tháp Nghinh Phong, Hải đăng Đại Lãnh đến thiên đường ẩm thực mắt cá ngừ đại dương.',
-      readTime: '15 phút đọc • Cập nhật tháng 5/2024',
-      url: '/du-lich/dak-lak/tuy-hoa/cam-nang',
+      coverImage: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80',
+      summary: 'Tổng hợp trọn bộ kinh nghiệm khám phá Vũng Tàu: Tượng Chúa Kytô Vua, Hải đăng trăm tuổi, Mũi Nghinh Phong, Bãi Sau và thiên đường bánh khọt, lẩu cá đuối trứ danh.',
+      readTime: '15 phút đọc • Cập nhật mới nhất',
+      url: '/du-lich/tp-hcm/vung-tau/cam-nang',
       topics: [
         { label: 'Thời điểm đẹp nhất', iconName: 'Sun', url: '#thoi-diem' },
-        { label: 'Điểm check-in must-go', iconName: 'MapPin', url: '#diem-den' },
-        { label: 'Đặc sản hải sản đêm', iconName: 'Utensils', url: '#am-thuc' },
-        { label: 'Khách sạn & Homestay', iconName: 'Home', url: '#luu-tru' }
+        { label: 'Tượng Chúa & Hải đăng', iconName: 'MapPin', url: '#diem-den' },
+        { label: 'Bánh khọt & Lẩu cá đuối', iconName: 'Utensils', url: '#am-thuc' },
+        { label: 'Khách sạn & Resort ven biển', iconName: 'Home', url: '#luu-tru' }
       ]
     },
     handbookProvince: {
-      id: 'handbook-dak-lak',
-      title: 'Cẩm nang du lịch Đăk Lăk',
-      subtitle: 'Trái tim đại ngàn Tây Nguyên hùng vĩ',
-      destinationName: 'Đăk Lăk',
+      id: 'handbook-tp-hcm',
+      title: 'Cẩm nang du lịch TP HCM',
+      subtitle: 'Trái tim kinh tế & văn hóa sôi động phương Nam',
+      destinationName: 'TP HCM',
       destinationType: 'province',
-      coverImage: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
-      summary: 'Toàn bộ bí kíp săn mây Buôn Ma Thuột, chèo thuyền trên Hồ Lắk, chinh phục cụm thác Dray Nur - Dray Sap và trải nghiệm văn hóa cồng chiêng bản địa.',
+      coverImage: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
+      summary: 'Toàn bộ bí kíp khám phá Sài Gòn - TP HCM: Dinh Độc Lập, Landmark 81 SkyView, Saigon Waterbus, Chợ Bến Thành và bản đồ ẩm thực đường phố đến nhà hàng Michelin.',
       readTime: '18 phút đọc • Cập nhật mới nhất',
-      url: '/du-lich/dak-lak/cam-nang',
+      url: '/du-lich/tp-hcm/cam-nang',
       topics: [
-        { label: 'Mùa hoa cà phê trắng rừng', iconName: 'Calendar', url: '#mua-hoa' },
-        { label: 'Bảo tàng Thế giới Cà phê', iconName: 'Compass', url: '#bao-tang' },
-        { label: 'Thác nước hùng vĩ', iconName: 'Waves', url: '#thac-nuoc' },
+        { label: 'Di tích & Kiến trúc di sản', iconName: 'Calendar', url: '#di-tich' },
+        { label: 'Saigon Waterbus trên sông', iconName: 'Compass', url: '#waterbus' },
+        { label: 'Landmark 81 SkyView', iconName: 'Waves', url: '#landmark-81' },
         { label: 'Lịch trình 3 ngày 2 đêm', iconName: 'Navigation', url: '#lich-trinh' }
       ]
     },
     regionArticles: [
       {
-        id: 'tuyhoa-art-1',
-        title: 'Tháp Nghinh Phong Tuy Hòa - Biểu tượng kiến trúc ven biển hút hàng nghìn khách check-in',
-        thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+        id: 'vungtau-art-1',
+        title: 'Tượng Chúa Kytô Vua Vũng Tàu – Tượng Chúa lớn nhất châu Á thu hút hàng triệu du khách',
+        thumbnail: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80',
         publishTime: '2 giờ trước',
-        category: 'Check-in Tuy Hoà',
+        category: 'Biểu tượng Vũng Tàu',
         commentsCount: 42,
         url: '#',
-        destinationTag: 'Tuy Hoà'
+        destinationTag: 'Vũng Tàu'
       },
       {
-        id: 'tuyhoa-art-2',
-        title: '5 quán mắt cá ngừ đại dương hầm thuốc bắc thơm ngon nức tiếng Tuy Hòa',
+        id: 'vungtau-art-2',
+        title: '5 quán bánh khọt giòn rụm tôm nhảy nức tiếng gần xa tại phố biển Vũng Tàu',
         thumbnail: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80',
         publishTime: '1 ngày trước',
-        category: 'Ẩm thực Tuy Hoà',
+        category: 'Ẩm thực Vũng Tàu',
         commentsCount: 29,
         url: '#',
-        destinationTag: 'Tuy Hoà'
+        destinationTag: 'Vũng Tàu'
       },
       {
-        id: 'tuyhoa-art-3',
-        title: 'Ngắm bình minh đầu tiên trên đất liền ở Mũi Điện - Trải nghiệm không thể bỏ lỡ',
-        thumbnail: 'https://images.unsplash.com/photo-1495954484750-af469f2f9be5?auto=format&fit=crop&w=600&q=80',
+        id: 'vungtau-art-3',
+        title: 'Ngắm hoàng hôn đỏ rực từ ngọn Hải đăng cổ kính 160 năm tuổi trên đỉnh Núi Nhỏ',
+        thumbnail: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
         publishTime: '3 ngày trước',
-        category: 'Vui chơi',
+        category: 'Check-in',
         commentsCount: 68,
         url: '#',
-        destinationTag: 'Tuy Hoà'
+        destinationTag: 'Vũng Tàu'
       },
       {
-        id: 'tuyhoa-art-4',
-        title: 'Kinh nghiệm du lịch Bãi Xép - Nơi bối cảnh phim Tôi thấy hoa vàng trên cỏ xanh',
+        id: 'vungtau-art-4',
+        title: 'Kinh nghiệm đi bộ qua con đường đá dưới biển ra đảo Hòn Bà Vũng Tàu khi nước rút',
         thumbnail: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
         publishTime: '5 ngày trước',
         category: 'Cẩm nang',
         commentsCount: 15,
         url: '#',
-        destinationTag: 'Tuy Hoà'
+        destinationTag: 'Vũng Tàu'
       }
     ],
     provinceArticles: [
       {
-        id: 'daklak-art-1',
-        title: 'Thác Dray Nur mùa nước đổ: Bức tranh thủy mặc giữa lòng cao nguyên Đắk Lắk',
-        thumbnail: 'https://images.unsplash.com/photo-1432462770865-65b70566d673?auto=format&fit=crop&w=600&q=80',
+        id: 'tphcm-art-1',
+        title: 'Dinh Độc Lập: Kiệt tác kiến trúc lịch sử giữa trung tâm Sài Gòn hoa lệ',
+        thumbnail: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80',
         publishTime: '4 giờ trước',
-        category: 'Vui chơi Đăk Lăk',
+        category: 'Di tích TP HCM',
         commentsCount: 84,
         url: '#',
-        destinationTag: 'Đăk Lăk'
+        destinationTag: 'TP HCM'
       },
       {
-        id: 'daklak-art-2',
-        title: 'Bảo tàng Thế giới Cà phê Buôn Ma Thuột: Không gian văn hóa độc bản ở Tây Nguyên',
-        thumbnail: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+        id: 'tphcm-art-2',
+        title: 'Trải nghiệm du thuyền Saigon Waterbus ngắm hoàng hôn rực rỡ buông xuống sông Sài Gòn',
+        thumbnail: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
         publishTime: 'Hôm qua',
-        category: 'Check-in',
+        category: 'Trải nghiệm',
         commentsCount: 56,
         url: '#',
-        destinationTag: 'Đăk Lăk'
+        destinationTag: 'TP HCM'
       },
       {
-        id: 'daklak-art-3',
-        title: 'Trải nghiệm chèo thuyền độc mộc và ngắm hoàng hôn tía trên Hồ Lắk thơ mộng',
-        thumbnail: 'https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=600&q=80',
+        id: 'tphcm-art-3',
+        title: 'Khám phá Landmark 81 SkyView: Đứng trên đài quan sát cao nhất Việt Nam',
+        thumbnail: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80',
         publishTime: '2 ngày trước',
-        category: 'Tour & Trải nghiệm',
+        category: 'Check-in',
         commentsCount: 31,
         url: '#',
-        destinationTag: 'Đăk Lăk'
+        destinationTag: 'TP HCM'
       },
       {
-        id: 'daklak-art-4',
-        title: 'Top 7 món ngon đặc sản Đắk Lắk phải thử: Bún đỏ, gà nướng bản Đôn và rượu cần',
-        thumbnail: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
+        id: 'tphcm-art-4',
+        title: 'Top 10 quán cơm tấm, bánh mì và hủ tiếu ngon bậc nhất Sài Gòn được du khách săn đón',
+        thumbnail: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80',
         publishTime: '4 ngày trước',
-        category: 'Ẩm thực Đăk Lăk',
+        category: 'Ẩm thực TP HCM',
         commentsCount: 92,
         url: '#',
-        destinationTag: 'Đăk Lăk'
+        destinationTag: 'TP HCM'
       }
     ],
     nearbyHandbook: {
-      id: 'handbook-quy-nhon',
-      title: 'Cẩm nang du lịch Quy Nhơn',
-      subtitle: 'Thiên đường biển đảo Kỳ Co - Eo Gió rực rỡ nắng vàng',
-      destinationName: 'Quy Nhơn (Địa điểm lân cận)',
+      id: 'handbook-can-gio',
+      title: 'Cẩm nang du lịch Cần Giờ',
+      subtitle: 'Ốc đảo xanh dự trữ sinh quyển thế giới ven biển',
+      destinationName: 'Cần Giờ (Địa điểm lân cận)',
       destinationType: 'region',
-      coverImage: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-      summary: 'Không chỉ có Kỳ Co, Eo Gió, tháp Đôi cổ kính hay ghềnh Ráng Tiên Sa, Quy Nhơn còn sở hữu vô số bãi biển hoang sơ cùng nền ẩm thực hải sản bún chả cá trứ danh.',
-      readTime: '15 phút đọc • Cập nhật mới nhất',
-      url: '/du-lich/quy-nhon/cam-nang',
+      coverImage: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+      summary: 'Khám phá rừng ngập mặn Vàm Sát, đảo Khỉ hoang dã, bãi biển Ba Động và chợ hải sản Hàng Dương tươi rói giá bình dân.',
+      readTime: '12 phút đọc • Cập nhật mới nhất',
+      url: '/du-lich/can-gio/cam-nang',
       topics: [
-        { label: 'Check-in Kỳ Co - Eo Gió', iconName: 'Compass', url: '#ky-co' },
-        { label: 'Ghềnh Ráng Tiên Sa', iconName: 'Camera', url: '#ghenh-rang' },
-        { label: 'Bún chả cá & Bánh xèo tôm nhảy', iconName: 'Utensils', url: '#am-thuc' },
-        { label: 'Kinh nghiệm du lịch Quy Nhơn', iconName: 'BookOpen', url: '#kinh-nghiem' }
+        { label: 'Khu sinh thái Vàm Sát', iconName: 'Compass', url: '#vam-sat' },
+        { label: 'Chợ hải sản Hàng Dương', iconName: 'Utensils', url: '#cho-hang-duong' },
+        { label: 'Đảo Khỉ tự nhiên', iconName: 'Camera', url: '#dao-khi' },
+        { label: 'Lịch trình 1 ngày cuối tuần', iconName: 'BookOpen', url: '#kinh-nghiem' }
       ]
     },
     nearbyArticles: [
       {
-        id: 'quynhon-art-1',
-        title: 'Kinh nghiệm đi cano ra đảo Kỳ Co nước xanh ngắt như Maldives thu nhỏ',
-        thumbnail: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80',
+        id: 'cangio-art-1',
+        title: 'Kinh nghiệm phượt Cần Giờ 1 ngày cuối tuần chỉ với 300.000 đồng',
+        thumbnail: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80',
         publishTime: '3 giờ trước',
-        category: 'Cẩm nang Quy Nhơn',
+        category: 'Cẩm nang Cần Giờ',
         commentsCount: 38,
         url: '#',
-        destinationTag: 'Quy Nhơn'
+        destinationTag: 'Cần Giờ'
       },
       {
-        id: 'quynhon-art-2',
-        title: 'Thưởng thức bún chả cá và bánh xèo tôm nhảy giòn rụm tại phố biển Quy Nhơn',
-        thumbnail: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
+        id: 'cangio-art-2',
+        title: 'Ăn sập chợ hải sản Hàng Dương Cần Giờ: Tôm tích, cua ghẹ hấp nóng hổi tại chỗ',
+        thumbnail: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80',
         publishTime: '1 ngày trước',
-        category: 'Ẩm thực Quy Nhơn',
+        category: 'Ẩm thực Cần Giờ',
         commentsCount: 51,
         url: '#',
-        destinationTag: 'Quy Nhơn'
-      },
-      {
-        id: 'quynhon-art-3',
-        title: 'Cung đường Eo Gió ngắm hoàng hôn ngút ngàn đẹp bậc nhất miền Trung',
-        thumbnail: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80',
-        publishTime: '2 ngày trước',
-        category: 'Check-in Quy Nhơn',
-        commentsCount: 44,
-        url: '#',
-        destinationTag: 'Quy Nhơn'
-      },
-      {
-        id: 'quynhon-art-4',
-        title: 'Lịch trình 3 ngày 2 đêm vi vu Quy Nhơn – Phú Yên kết nối hai thiên đường biển',
-        thumbnail: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80',
-        publishTime: '4 ngày trước',
-        category: 'Lịch trình 24h',
-        commentsCount: 67,
-        url: '#',
-        destinationTag: 'Quy Nhơn'
+        destinationTag: 'Cần Giờ'
       }
     ]
   },
@@ -357,15 +352,15 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
       id: 'cmt-1',
       author: 'Nguyễn Văn Hùng',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&h=100&q=80',
-      time: '26/5/2024, 09:12',
-      content: 'Chùa Phước Điền rất thanh tịnh, mình có dịp đi cùng gia đình năm ngoái. Tượng Quan Âm bằng gỗ bằng mắt thường nhìn rất có hồn và trang nghiêm. Kiến trúc quanh chùa cây xanh mát rượi.',
+      time: '19/8/2026, 09:12',
+      content: 'Dinh Độc Lập khuôn viên rất rợp bóng cây xanh mát mẻ, kiến trúc bề thế và lưu giữ trọn vẹn những ký ức lịch sử hào hùng của dân tộc. Sau khi tham quan đi tàu cao tốc ra Vũng Tàu nghỉ dưỡng rất tiện lợi!',
       likes: 45,
       replies: [
         {
           id: 'rep-1',
           author: 'Minh Trang',
-          time: '26/5/2024, 10:05',
-          content: 'Đúng đó bạn, vào sáng sớm nghe tiếng chuông chùa giữa cao nguyên tĩnh lặng thực sự thấy tâm hồn thư thái.',
+          time: '19/8/2026, 10:05',
+          content: 'Đúng đó bạn, cuối tuần làm chuyến TP HCM - Vũng Tàu vừa ngắm di sản vừa tận hưởng biển xanh là chuẩn bài.',
           likes: 12
         }
       ]
@@ -374,16 +369,16 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
       id: 'cmt-2',
       author: 'Phạm Thanh Sơn',
       avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&h=100&q=80',
-      time: '25/5/2024, 14:30',
-      content: 'Bài viết có hệ thống menu phân cấp mới "Du lịch > Đăk Lăk > Tuy Hoà > Vui chơi" rất rõ ràng. Giờ muốn xem các bài Vui chơi khác của Tuy Hoà hay Đắk Lắk chỉ cần bấm vào thanh menu trên là thấy ngay, không bị lạc thông tin như trước.',
+      time: '19/8/2026, 14:30',
+      content: 'Hệ thống menu phân cấp "TP HCM > Vũng Tàu > Vui chơi • Lưu trú • Ẩm thực • Tin tức" rất trực quan, tìm kiếm tin tức và cẩm nang cực kỳ tiện.',
       likes: 68
     },
     {
       id: 'cmt-3',
       author: 'Hoàng Liên',
       avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80',
-      time: '25/5/2024, 11:15',
-      content: 'Phần Cẩm nang du lịch Đăk Lăk và Tuy Hoà bên dưới rất hữu ích cho ai đang lên lịch trình hè này. Cảm ơn báo VnExpress!',
+      time: '19/8/2026, 11:15',
+      content: 'Cẩm nang du lịch TP HCM và Vũng Tàu đầy đủ và chi tiết quá! Rất hữu ích cho ai đang lên kế hoạch du lịch.',
       likes: 29
     }
   ]
@@ -392,32 +387,22 @@ export const PRIMARY_ARTICLE_DATA: ArticleData = {
 export const DESTINATION_PRESETS: DestinationPreset[] = [
   {
     id: 'preset-default',
-    label: 'Chuẩn theo bài báo: Đăk Lăk > Tuy Hoà > Vui chơi',
+    label: 'Chuẩn theo bài báo: TP HCM > Vũng Tàu > Vui chơi',
     hierarchy: {
-      province: { name: 'Đăk Lăk', slug: 'dak-lak' },
-      region: { name: 'Tuy Hoà', slug: 'tuy-hoa' },
+      province: { name: 'TP HCM', slug: 'tp-hcm' },
+      region: { name: 'Vũng Tàu', slug: 'vung-tau' },
       subCategory: { name: 'Vui chơi', slug: 'vui-choi' }
     },
-    articleTitle: 'Ngôi chùa Đắk Lắk nổi tiếng với tượng Quan Âm dạt vào từ biển'
+    articleTitle: 'Dinh Độc Lập - Di tích lịch sử biểu tượng giữa trái tim TP HCM'
   },
   {
-    id: 'preset-buonmathuot',
-    label: 'Thử nghiệm cấu trúc: Đăk Lăk > Buôn Ma Thuột > Cẩm nang',
+    id: 'preset-quan1',
+    label: 'Thử nghiệm cấu trúc: TP HCM > Quận 1 > Cẩm nang',
     hierarchy: {
-      province: { name: 'Đăk Lăk', slug: 'dak-lak' },
-      region: { name: 'Buôn Ma Thuột', slug: 'buon-ma-thuot' },
+      province: { name: 'TP HCM', slug: 'tp-hcm' },
+      region: { name: 'Quận 1', slug: 'quan-1' },
       subCategory: { name: 'Cẩm nang', slug: 'cam-nang' }
     },
-    articleTitle: 'Lịch trình 3 ngày 2 đêm săn mây và thưởng thức cà phê Buôn Ma Thuột'
-  },
-  {
-    id: 'preset-khanhhoa',
-    label: 'Thử nghiệm tỉnh khác: Khánh Hoà > Nha Trang > Vui chơi',
-    hierarchy: {
-      province: { name: 'Khánh Hoà', slug: 'khanh-hoa' },
-      region: { name: 'Nha Trang', slug: 'nha-trang' },
-      subCategory: { name: 'Vui chơi', slug: 'vui-choi' }
-    },
-    articleTitle: 'Kinh nghiệm vui chơi trọn vẹn tại các hòn đảo đẹp nhất vịnh Nha Trang'
+    articleTitle: 'Lịch trình 3 ngày 2 đêm khám phá tinh hoa văn hóa và ẩm thực Sài Gòn'
   }
 ];

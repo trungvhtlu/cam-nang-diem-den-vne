@@ -533,6 +533,116 @@ export const TP_HCM_SPOTS_ARTICLES: Record<string, ArticleData> = {
     ],
     autoRecommendations: PRIMARY_ARTICLE_DATA.autoRecommendations,
     comments: []
+  },
+
+  // Ẩm thực TP HCM Toplists
+  'top-banh-mi-tphcm': {
+    id: 'top-banh-mi-tphcm',
+    title: 'Top 10 quán bánh mì ngon lâu đời nức tiếng tại TP HCM',
+    lead: 'Từ bánh mì pate bơ béo ngậy Huỳnh Hoa, bánh mì chảo Hòa Mã hơn 65 năm, đến bánh mì Bảy Hổ gia truyền từ 1930 với nước sốt thịt đậm đà trứ danh níu chân hàng triệu thực khách.',
+    publishDate: 'Thứ hai, 17/8/2026, 08:30 (GMT+7)',
+    author: 'Khánh An - Lan Anh',
+    authorRole: 'Phóng viên VnExpress Ẩm thực',
+    destination: {
+      province: { name: 'TP HCM', slug: 'tp-hcm' },
+      region: { name: 'TP HCM', slug: 'tp-hcm' },
+      subCategory: { name: 'Ẩm thực', slug: 'am-thuc' }
+    },
+    tags: ['TP HCM', 'Ẩm thực', 'Bánh mì Sài Gòn', 'Bánh mì Huỳnh Hoa', 'Bánh mì Hòa Mã', 'Michelin Selected'],
+    audioReaders: [
+      { voice: 'Nữ miền Bắc (Hà Nội)', label: 'Giọng Nữ miền Bắc', duration: '4:20' }
+    ],
+    manualRelatedArticles: [],
+    contentSections: [
+      {
+        type: 'paragraph',
+        text: 'Bánh mì Sài Gòn không đơn thuần là món ăn đường phố mà đã trở thành di sản văn hóa ẩm thực vang danh quốc tế. Ổ bánh mì vàng ươm giòn rụm kết hợp cùng lớp pate gan bùi ngậy, bơ tươi thơm lừng, thịt xá xíu, chả lụa và đồ chua giòn ngọt thanh mát.'
+      },
+      {
+        type: 'image',
+        image: {
+          url: 'https://images.unsplash.com/photo-1626804475297-41608e074eb1?auto=format&fit=crop&w=1200&q=80',
+          caption: 'Ổ bánh mì nhân thịt chả ngập tràn đặc trưng tại trung tâm TP HCM. Ảnh: VnExpress',
+          credit: 'Ảnh: VnExpress'
+        }
+      },
+      {
+        type: 'paragraph',
+        text: '1. Bánh mì Huỳnh Hoa (26 Lê Thị Riêng, Quận 1): Được mệnh danh là "bánh mì ô môi" nặng gần nửa ký với 5-6 lớp thịt chả xếp chồng.\n\n2. Bánh mì chảo Hòa Mã (53 Cao Thắng, Quận 3): Phục vụ từ năm 1958 trên những chiếc bàn con vỉa hè quen thuộc.\n\n3. Bánh mì Bảy Hổ (19 Huỳnh Khương Ninh, Quận 1): Gần 95 năm gia truyền với công thức sốt thịt luộc ngấm gia vị độc nhất vô nhị.'
+      }
+    ],
+    autoRecommendations: PRIMARY_ARTICLE_DATA.autoRecommendations,
+    comments: []
+  },
+
+  'top-pho-tphcm': {
+    id: 'top-pho-tphcm',
+    title: 'Gợi ý 8 quán phở TP HCM nhiều khách hàng khen ngon',
+    lead: 'Tổng hợp các thương hiệu phở trứ danh từ phong cách miền Nam nước dùng béo ngọt ăn kèm tương đen đến phở gốc Bắc thanh trong gia truyền nhiều thập kỷ tại TP HCM.',
+    publishDate: 'Thứ ba, 18/8/2026, 09:00 (GMT+7)',
+    author: 'Minh Trí',
+    authorRole: 'Phóng viên VnExpress Ẩm thực',
+    destination: {
+      province: { name: 'TP HCM', slug: 'tp-hcm' },
+      region: { name: 'TP HCM', slug: 'tp-hcm' },
+      subCategory: { name: 'Ẩm thực', slug: 'am-thuc' }
+    },
+    tags: ['TP HCM', 'Phở Sài Gòn', 'Phở Lệ', 'Phở Hòa', 'Ẩm thực TP HCM'],
+    audioReaders: [
+      { voice: 'Nam miền Nam (Sài Gòn)', label: 'Giọng Nam miền Nam', duration: '4:10' }
+    ],
+    manualRelatedArticles: [],
+    contentSections: [
+      {
+        type: 'paragraph',
+        text: 'Khác với phở Hà Nội thanh trong, phở tại TP HCM mang phong cách hào sảng với rổ rau thơm ngò gai, húng quế tươi roi rói, chén đầu hành trần béo ngậy và đĩa giá trụng nóng hổi.'
+      },
+      {
+        type: 'image',
+        image: {
+          url: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1200&q=80',
+          caption: 'Tô phở bò tái nạm bốc khói ngát hương thảo quả và hồi quế. Ảnh: VnExpress',
+          credit: 'Ảnh: VnExpress'
+        }
+      }
+    ],
+    autoRecommendations: PRIMARY_ARTICLE_DATA.autoRecommendations,
+    comments: []
+  },
+
+  'top-com-tam-tphcm': {
+    id: 'top-com-tam-tphcm',
+    title: 'Top 8 quán cơm tấm sườn nướng mỡ hành nức tiếng Sài Gòn',
+    lead: 'Món ăn "quốc hồn quốc túy" đất phương Nam với hạt tấm thơm dẻo, miếng sườn cốt lết ướp than hồng đẫm vị, chả trứng bùi béo và mỡ hành tóp mỡ giòn rụm.',
+    publishDate: 'Thứ tư, 19/8/2026, 07:30 (GMT+7)',
+    author: 'Bảo Trâm',
+    authorRole: 'Phóng viên VnExpress Ẩm thực',
+    destination: {
+      province: { name: 'TP HCM', slug: 'tp-hcm' },
+      region: { name: 'TP HCM', slug: 'tp-hcm' },
+      subCategory: { name: 'Ẩm thực', slug: 'am-thuc' }
+    },
+    tags: ['TP HCM', 'Cơm tấm Ba Ghiền', 'Sườn nướng', 'Michelin Bib Gourmand'],
+    audioReaders: [
+      { voice: 'Nữ miền Bắc (Hà Nội)', label: 'Giọng Nữ miền Bắc', duration: '4:05' }
+    ],
+    manualRelatedArticles: [],
+    contentSections: [
+      {
+        type: 'paragraph',
+        text: 'Cơm tấm Ba Ghiền (84 Đặng Văn Ngữ, Phú Nhuận) vinh dự nhận giải Michelin Bib Gourmand với miếng sườn khổng lồ che kín đĩa cơm, thơm nức mũi than hoa.'
+      },
+      {
+        type: 'image',
+        image: {
+          url: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80',
+          caption: 'Đĩa cơm tấm sườn bì chả mỡ hành trứ danh tại Sài Gòn. Ảnh: VnExpress',
+          credit: 'Ảnh: VnExpress'
+        }
+      }
+    ],
+    autoRecommendations: PRIMARY_ARTICLE_DATA.autoRecommendations,
+    comments: []
   }
 };
 

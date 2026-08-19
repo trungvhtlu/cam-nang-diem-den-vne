@@ -208,11 +208,40 @@ export const TP_HCM_SUB_CATEGORIES: Record<string, SubCategoryData> = {
     id: 'am-thuc',
     slug: 'am-thuc',
     title: 'Ẩm thực TP HCM',
-    overviewTitle: 'Bản đồ Ẩm thực TP HCM: Từ Ẩm thực Hẻm phố đến Sao Michelin',
-    overviewText: 'TP HCM là kinh đô ẩm thực hội tụ tinh hoa của mọi miền đất nước và quốc tế: từ đĩa cơm tấm sườn nướng mỡ hành thơm nức, bánh mì giòn tan, hủ tiếu Nam Vang, ốc hẻm chợ đêm đến các nhà hàng fine dining đạt sao Michelin danh giá.',
+    overviewTitle: 'Bản đồ Ẩm thực TP HCM: Thiên đường Giao thoa Đa vị từ Quán Hẻm đến Michelin',
+    overviewText: 'TP HCM (Sài Gòn) được mệnh danh là kinh đô ẩm thực sôi động bậc nhất Việt Nam, nơi hội tụ trọn vẹn tinh hoa ẩm thực ba miền Bắc - Trung - Nam, dấu ấn văn hóa ẩm thực Trung Hoa trăm năm tại khu Chợ Lớn và làn sóng ẩm thực đương đại đạt chuẩn sao Michelin quốc tế.',
     overviewParagraphs: [
-      'Ẩm thực Sài Gòn - TP HCM có sự phóng khoáng, dung nạp mọi hương vị nhưng luôn giữ được cái chất đậm đà, tươi ngon và hào sảng đặc trưng phương Nam.',
-      'Bất kể ngày hay đêm, du khách luôn có thể tìm thấy những món ngon nóng hổi tại các khu phố ẩm thực nức tiếng như Vĩnh Khánh (Quận 4), Phan Xích Long (Phú Nhuận), hay khu Chợ Lớn (Quận 5).'
+      'Ẩm thực Sài Gòn - TP HCM mang bản tính phóng khoáng và cởi mở như chính con người nơi đây. Người Sài Gòn ăn sáng bằng ổ bánh mì giòn tan kẹp pate bơ béo ngậy hoặc đĩa cơm tấm sườn nướng mỡ hành thơm nức mũi; ăn trưa với tô hủ tiếu Nam Vang thanh ngọt hay bát phở đậm đà; chiều về nhâm nhi ly cà phê sữa đá, rồi thâu đêm suốt sáng bên những con phố ốc đỏ lửa than hồng ngập tràn tiếng cười nói.',
+      'Sự hòa quyện giữa phong vị truyền thống và tính dung nạp đã tạo nên một bức tranh ẩm thực vô cùng đa dạng: từ các quán ăn bình dân lâu đời nép mình trong những con hẻm nhỏ với tuổi đời hơn nửa thế kỷ, cho đến các nhà hàng fine dining cao cấp hướng trọn tầm nhìn ra dòng sông Sài Gòn hoa lệ.',
+      'Khi đặt chân đến TP HCM, những món ăn biểu tượng nhất định phải thưởng thức bao gồm: Cơm tấm sườn bì chả, Bánh mì kẹp thịt chả, Hủ tiếu Nam Vang & Hủ tiếu Chợ Lớn, Phở bò chuẩn vị phương Nam, Ốc đêm sốt trứng muối - bơ tỏi, Dimsum & vịt quay Quảng Đông, cùng nét văn hóa Cà phê vợt độc đáo.'
+    ],
+    overviewCoverImage: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80',
+    overviewCoverCaption: 'Đĩa cơm tấm sườn nướng than hoa mỡ hành - biểu tượng ẩm thực không thể trộn lẫn của TP HCM. Ảnh: VnExpress',
+    whyVisitPoints: [
+      {
+        title: 'Cơm tấm Sài Gòn – "Quốc hồn quốc túy" với những quán ăn đạt giải Michelin',
+        description: 'Từng hạt gạo tấm dẻo thơm ăn kèm miếng sườn cốt lết tẩm ướp đậm đà nướng xèo xèo trên than hồng, chả trứng hấp bùi béo, bì thái mỏng trộn thính và mỡ hành tóp mỡ giòn rụm. Các địa chỉ nổi tiếng được đánh giá rất cao: Cơm tấm Ba Ghiền (84 Đặng Văn Ngữ, Phú Nhuận - vinh danh Michelin Bib Gourmand), Cơm tấm Nguyễn Văn Cừ (Quận 5), Cơm tấm Thuận Kiều (Quận 11), Cơm tấm Ba Cường (Tôn Thất Tùng, Quận 1).',
+        image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Miếng sườn nướng than hoa to choán đĩa tại Cơm tấm Ba Ghiền luôn khiến thực khách say mê. Ảnh: VnExpress'
+      },
+      {
+        title: 'Bánh mì Sài Gòn – Ổ bánh mì đường phố nức danh thế giới',
+        description: 'Vỏ bánh mì nướng vàng ruộm, giòn tan bên ngoài nhưng ruột mềm xốp, quét lớp pate gan béo ngậy, bơ tươi thơm phức, xếp đầy giò lụa, xá xíu, chà bông, dưa leo, ngò rí và đồ chua giòn ngọt. Các quán ăn trứ danh nhận vô số lời khen: Bánh mì Huỳnh Hoa (26 Lê Thị Riêng, Quận 1), Bánh mì chảo Hòa Mã (53 Cao Thắng, Quận 3 - phục vụ từ năm 1958), Bánh mì Bảy Hổ (19 Huỳnh Khương Ninh, Quận 1 - gần 95 năm gia truyền), Bánh mì Như Lan (Hàm Nghi).',
+        image: 'https://images.unsplash.com/photo-1626804475297-41608e074eb1?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Bánh mì Huỳnh Hoa và Bánh mì chảo Hòa Mã - hai phong cách thưởng thức bánh mì huyền thoại tại Sài Gòn. Ảnh: VnExpress'
+      },
+      {
+        title: 'Phở & Hủ tiếu – Tinh hoa nước dùng hầm xương ngọt thanh tủy',
+        description: 'Phở tại TP HCM có nước dùng béo ngọt thơm ngát hương thảo mộc, ăn kèm rổ rau quế, ngò gai tươi mát và chén tương đen/tương đỏ đậm chất phương Nam. Bên cạnh đó là hủ tiếu Nam Vang và hủ tiếu cá Chợ Lớn với nước dùng trong veo ngọt tủy. Địa chỉ tiêu biểu: Phở Lệ (Nguyễn Trãi & Võ Văn Tần - Michelin Selected), Phở Hòa Pasteur (Quận 3), Phở Phú Vương (Lê Văn Sỹ), Hủ tiếu Nam Vang Nhân Quán, Hủ tiếu Hồng Phát (Võ Văn Tần), Hủ tiếu sa tế Quảng Ký (Chợ Lớn).',
+        image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Bát phở tái nạm bốc khói ngập tràn hành hoa và thịt bò tươi ngon tại Phở Lệ. Ảnh: VnExpress'
+      },
+      {
+        title: 'Văn hóa Ốc đêm, Dimsum Chợ Lớn & Cà phê Vợt cổ kính',
+        description: 'Khi màn đêm buông xuống, các phố ẩm thực như đường Vĩnh Khánh (Quận 4), phố ốc hẻm Quận 3 rực lửa với đủ món ốc hương trứng muối, ốc móng tay xào me, sò điệp nướng mỡ hành. Khu Chợ Lớn (Quận 5) chào đón thực khách với xửng dimsum nghi ngút khói tại Tiến Phát, Baoz Dimsum, vịt quay Vĩnh Phong. Và sớm mai, đừng quên trải nghiệm ly cà phê vợt Cheo Leo (từ 1938) hay Ba Lù đượm khói than hoài niệm.',
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
+        imageCaption: 'Hải sản và ốc tươi ngon chế biến sốt cay nồng bên những dãy bàn vỉa hè nhộn nhịp. Ảnh: VnExpress'
+      }
     ],
     items: [
       {

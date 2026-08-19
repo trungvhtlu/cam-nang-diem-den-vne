@@ -86,45 +86,45 @@ export const DestinationSubNav: React.FC<DestinationSubNavProps> = ({
   const isTpHcmActive = activeLocation === 'tp-hcm';
 
   return (
-    <section 
-      aria-label="Hệ thống menu Điểm đến và Thư mục con"
-      className="w-full bg-[#F2F0E8] border-b border-stone-200 shadow-md sticky top-0 z-40 transition-all"
+    <div 
+      id="destination-sticky-subnav"
+      className="w-full bg-[#F2F0E8] border-b border-stone-300 shadow-xs sticky top-0 z-50 backdrop-blur-md"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Single Row: TP HCM > Vũng Tàu | Vui chơi • Lưu trú • Ẩm thực • Tin tức */}
-        <div className="py-2 flex items-center space-x-2 overflow-x-auto scrollbar-none whitespace-nowrap text-xs sm:text-sm">
+        <div className="py-2.5 flex items-center space-x-2.5 overflow-x-auto scrollbar-none whitespace-nowrap text-xs sm:text-sm">
           {/* 1. Tỉnh/Thành: TP HCM */}
           <button
             onClick={handleProvinceClick}
-            className={`font-extrabold shrink-0 transition cursor-pointer px-2 py-0.5 rounded ${
+            className={`font-black tracking-tight shrink-0 transition cursor-pointer px-2.5 py-1 rounded-md text-sm ${
               isTpHcmActive
-                ? 'text-red-700 bg-red-50/80 border border-red-200'
-                : 'text-stone-900 hover:text-red-700'
+                ? 'text-red-700 bg-red-50/90 border border-red-200 shadow-xs'
+                : 'text-stone-900 hover:text-red-700 hover:bg-stone-200/50'
             }`}
             title="Đến Trang chủ Du lịch TP HCM"
           >
             {hierarchy.province.name || 'TP HCM'}
           </button>
 
-          {/* 2. Khu vực con: Chỉ hiển thị khi đang ở Vũng Tàu */}
-          {isVungTauActive && hierarchy.region?.name && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-              <button
-                onClick={handleVungTauClick}
-                className="font-extrabold shrink-0 inline-flex items-center space-x-1 transition cursor-pointer px-2 py-0.5 rounded text-red-700 bg-red-50 border border-red-200"
-                title="Đến Trang Du lịch Vũng Tàu"
-              >
-                <MapPin className="w-3.5 h-3.5 text-red-700 shrink-0" />
-                <span>{hierarchy.region.name}</span>
-              </button>
-            </>
-          )}
+          {/* 2. Khu vực con: Vũng Tàu */}
+          <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+          <button
+            onClick={handleVungTauClick}
+            className={`font-black tracking-tight shrink-0 inline-flex items-center space-x-1.5 transition cursor-pointer px-3 py-1 rounded-md text-sm ${
+              isVungTauActive
+                ? 'text-red-700 bg-red-50 border border-red-200 shadow-xs ring-1 ring-red-100'
+                : 'text-stone-700 hover:text-red-700 hover:bg-stone-200/50'
+            }`}
+            title="Đến Trang Du lịch Vũng Tàu"
+          >
+            <MapPin className="w-3.5 h-3.5 text-red-700 shrink-0" />
+            <span>Vũng Tàu</span>
+          </button>
 
-          <span className="text-stone-300 shrink-0 mx-1 font-light">|</span>
+          <span className="text-stone-300 shrink-0 mx-1 font-light text-base">|</span>
 
           {/* 3 -> Sub-categories: Vui chơi • Lưu trú • Ẩm thực • Tin tức */}
-          <div className="flex items-center space-x-1.5 shrink-0">
+          <div className="flex items-center space-x-2 shrink-0">
             {NAV_TABS.map((tab) => {
               const isTabActive = 
                 (tab.id === 'tin-tuc' && currentView === 'news-listing') ||
@@ -134,13 +134,13 @@ export const DestinationSubNav: React.FC<DestinationSubNavProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => handleTabClick(tab.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center space-x-1 shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-1 rounded-full text-xs font-bold transition flex items-center space-x-1.5 shrink-0 cursor-pointer ${
                     isTabActive
                       ? 'bg-red-700 text-white shadow-xs'
-                      : 'bg-white/80 text-stone-700 hover:bg-white border border-stone-200 hover:border-red-700 hover:text-red-700'
+                      : 'bg-white text-stone-700 hover:bg-stone-50 border border-stone-200 hover:border-red-700 hover:text-red-700'
                   }`}
                 >
-                  {tab.id === 'tin-tuc' && <Newspaper className="w-3 h-3" />}
+                  {tab.id === 'tin-tuc' && <Newspaper className="w-3.5 h-3.5" />}
                   <span>{tab.label}</span>
                 </button>
               );
@@ -148,6 +148,6 @@ export const DestinationSubNav: React.FC<DestinationSubNavProps> = ({
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };

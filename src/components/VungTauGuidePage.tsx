@@ -140,7 +140,7 @@ export const VungTauGuidePage: React.FC<VungTauGuidePageProps> = ({
   return (
     <div className="bg-white min-h-screen font-sans text-stone-900 pb-20">
       {/* 1. TOP HEADER & BACK NAVIGATION */}
-      <div className="bg-[#FAF9F5] border-b border-stone-200 sticky top-0 z-40">
+      <div className="bg-[#FAF9F5] border-b border-stone-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
           <button 
             onClick={onNavigateBackToArticle}

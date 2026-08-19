@@ -139,8 +139,39 @@ export const VungTauGuidePage: React.FC<VungTauGuidePageProps> = ({
 
   return (
     <div className="bg-white min-h-screen font-sans text-stone-900 pb-20">
-      {/* HERO ARTICLE HEADER */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 space-y-6">
+      {/* 100% FULL-WIDTH COVER BANNER WITH OVERLAID TITLE */}
+      <div 
+        id="vungtau-cover-hero"
+        className="w-full relative overflow-hidden h-[280px] sm:h-[360px] md:h-[440px] lg:h-[500px] select-none bg-stone-900 shadow-md"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=85"
+          alt="Cẩm nang du lịch Vũng Tàu"
+          className="w-full h-full object-cover object-[center_45%]"
+          loading="eager"
+        />
+        {/* Dark gradient overlay for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/25 pointer-events-none" />
+
+        {/* Centered Overlaid Title */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-10 pt-2 sm:pt-4">
+          <span 
+            className="text-xs sm:text-sm md:text-base uppercase tracking-[0.25em] text-white/95 font-semibold mb-2 sm:mb-3 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+            style={{ letterSpacing: '0.25em' }}
+          >
+            CẨM NANG DU LỊCH
+          </span>
+          <h1 
+            className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold text-white tracking-wider drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
+            style={{ fontFamily: "'Dancing Script', 'Playfair Display', 'Merriweather', cursive, serif" }}
+          >
+            Vũng Tàu
+          </h1>
+        </div>
+      </div>
+
+      {/* MAIN CONTENT CONTAINER */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-6 space-y-6">
         {/* Breadcrumbs */}
         <nav className="flex items-center space-x-2 text-xs font-semibold text-stone-500 uppercase tracking-wider">
           <span className="hover:text-red-700 cursor-pointer">Du lịch</span>
@@ -157,15 +188,8 @@ export const VungTauGuidePage: React.FC<VungTauGuidePageProps> = ({
           <span className="text-stone-700 font-bold">Cẩm nang</span>
         </nav>
 
-        {/* Header Title Section */}
+        {/* Header Lead & Meta Bar */}
         <header className="space-y-4 border-b border-stone-200 pb-6">
-          <h1 
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-stone-950 leading-[1.2] tracking-tight"
-            style={{ fontFamily: "'Merriweather', serif" }}
-          >
-            Cẩm nang du lịch Vũng Tàu
-          </h1>
-
           <p className="text-lg sm:text-xl text-stone-700 leading-relaxed font-normal">
             Thành phố biển xinh đẹp ngập tràn nắng gió kề cận TP HCM, nơi hội tụ Tượng Chúa Kytô Vua lớn nhất châu Á, Ngọn Hải đăng trăm tuổi, Mũi Nghinh Phong lộng gió và thiên đường ẩm thực hải sản trứ danh.
           </p>

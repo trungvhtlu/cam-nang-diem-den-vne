@@ -106,20 +106,20 @@ export const DestinationSubNav: React.FC<DestinationSubNavProps> = ({
             {hierarchy.province.name || 'TP HCM'}
           </button>
 
-          {/* 2. Khu vực con: Vũng Tàu */}
-          <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-          <button
-            onClick={handleVungTauClick}
-            className={`font-black tracking-tight shrink-0 inline-flex items-center space-x-1.5 transition cursor-pointer px-3 py-1 rounded-md text-sm ${
-              isVungTauActive
-                ? 'text-red-700 bg-red-50 border border-red-200 shadow-xs ring-1 ring-red-100'
-                : 'text-stone-700 hover:text-red-700 hover:bg-stone-200/50'
-            }`}
-            title="Đến Trang Du lịch Vũng Tàu"
-          >
-            <MapPin className="w-3.5 h-3.5 text-red-700 shrink-0" />
-            <span>Vũng Tàu</span>
-          </button>
+          {/* 2. Khu vực con: Chỉ hiển thị khi đang ở Vũng Tàu (ẩn khi ở TP HCM) */}
+          {isVungTauActive && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+              <button
+                onClick={handleVungTauClick}
+                className="font-black tracking-tight shrink-0 inline-flex items-center space-x-1.5 transition cursor-pointer px-3 py-1 rounded-md text-sm text-red-700 bg-red-50 border border-red-200 shadow-xs ring-1 ring-red-100"
+                title="Đến Trang Du lịch Vũng Tàu"
+              >
+                <MapPin className="w-3.5 h-3.5 text-red-700 shrink-0" />
+                <span>Vũng Tàu</span>
+              </button>
+            </>
+          )}
 
           <span className="text-stone-300 shrink-0 mx-1 font-light text-base">|</span>
 

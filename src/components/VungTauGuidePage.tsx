@@ -139,29 +139,7 @@ export const VungTauGuidePage: React.FC<VungTauGuidePageProps> = ({
 
   return (
     <div className="bg-white min-h-screen font-sans text-stone-900 pb-20">
-      {/* 1. TOP HEADER & BACK NAVIGATION */}
-      <div className="bg-[#FAF9F5] border-b border-stone-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-          <button 
-            onClick={onNavigateBackToArticle}
-            className="flex items-center space-x-2 text-xs sm:text-sm font-bold text-stone-700 hover:text-red-700 transition cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Quay lại bài viết</span>
-          </button>
-
-          <div className="flex items-center space-x-3 text-xs text-stone-500 font-medium">
-            <span className="flex items-center space-x-1">
-              <Clock className="w-3.5 h-3.5 text-stone-400" />
-              <span>15 phút đọc</span>
-            </span>
-            <span>•</span>
-            <span className="text-red-700 font-bold">Cẩm nang Vũng Tàu</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. HERO ARTICLE HEADER */}
+      {/* HERO ARTICLE HEADER */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-6 space-y-6">
         {/* Breadcrumbs */}
         <nav className="flex items-center space-x-2 text-xs font-semibold text-stone-500 uppercase tracking-wider">
@@ -181,11 +159,6 @@ export const VungTauGuidePage: React.FC<VungTauGuidePageProps> = ({
 
         {/* Header Title Section */}
         <header className="space-y-4 border-b border-stone-200 pb-6">
-          <div className="inline-flex items-center space-x-2 bg-red-50 text-red-800 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border border-red-200">
-            <Sparkles className="w-3.5 h-3.5 text-red-700" />
-            <span>Cẩm nang du lịch phố biển 2026</span>
-          </div>
-
           <h1 
             className="text-3xl sm:text-4xl lg:text-5xl font-black text-stone-950 leading-[1.2] tracking-tight"
             style={{ fontFamily: "'Merriweather', serif" }}
